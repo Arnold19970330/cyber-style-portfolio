@@ -1,4 +1,4 @@
-import { Github, Linkedin, X, Heart } from "lucide-react";
+import { Github, Linkedin, Heart } from "lucide-react";
 import { useI18n } from "@/i18n/context";
 
 const Footer = () => {
@@ -22,7 +22,7 @@ const Footer = () => {
             {/* Brand */}
             <div>
               <h3 
-                className="text-2xl font-bold mb-4 neon-text font-orbitron"
+                className="text-2xl font-bold mb-4 neon-text-logo font-orbitron"
               >
                 <span className="text-primary">&lt;</span>
                   GALAXY
@@ -67,7 +67,6 @@ const Footer = () => {
                 {[
                   { icon: Github, href: "https://github.com/Arnold19970330?tab=repositories" },
                   { icon: Linkedin, href: "https://www.linkedin.com/in/arnold-galaczi-63793a225/" },
-                  { icon: X, href: "https://x.com/tinkodev" }
                 ].map((social, index) => (
                   <a
                     key={index}

@@ -14,13 +14,13 @@ const Skills = () => {
     {
       icon: Palette,
       titleKey: "skills.categories.uiux" as const,
-      skills: ["Figma", "Adobe XD", "Sketch", "Prototyping", "User Research", "Design Systems"],
+      skills: ["Figma"],
       color: "accent"
     },
     {
       icon: Database,
       titleKey: "skills.categories.backend" as const,
-      skills: ["Node.js", "PostgreSQL", "MongoDB", "GraphQL", "REST APIs", "Prisma", "Express", "PHP"],
+      skills: ["Laravel", "PHP", "Livewire", "MySQL", "Node.js", "PostgreSQL", "MongoDB", "REST APIs", "Prisma", "Express"],
       color: "cyber-purple"
     },
     {
@@ -43,19 +43,14 @@ const Skills = () => {
     }
   ];
 
-  const stats = [
-    { labelKey: "skills.stats.commits" as const, value: "10K+" },
-    { labelKey: "skills.stats.coffee" as const, value: "∞" },
-  ];
-
   return (
-    <section id="skills" className="py-24 relative overflow-hidden">
+    <section id="skills" className="py-12 md:py-14 relative overflow-hidden">
       <div className="absolute inset-0 cyber-grid opacity-30" />
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16 animate-fade-in">
+          <div className="text-center mb-10 md:mb-12 animate-fade-in">
             <div className="inline-block mb-4">
               <span className="text-primary text-sm uppercase tracking-widest font-orbitron">
                 {t("skills.kicker")}
@@ -67,7 +62,7 @@ const Skills = () => {
               {t("skills.title")}
               <span className="text-accent">{t("skills.titleAccent")}</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
               {t("skills.subtitle")}
             </p>
           </div>
@@ -86,7 +81,7 @@ const Skills = () => {
                     <category.icon className={`w-6 h-6 text-${category.color}`} />
                   </div>
                   <h3 
-                    className="text-xl font-bold text-foreground flex-1 group-hover:text-primary transition-colors font-orbitron"
+                    className="text-xl font-semibold text-foreground flex-1 group-hover:text-primary transition-colors"
                   >
                     {t(category.titleKey)}
                   </h3>
@@ -107,26 +102,6 @@ const Skills = () => {
                 {/* Progress indicator */}
                 <div className="mt-6 h-1 bg-secondary/30 overflow-hidden">
                   <div className={`h-full bg-${category.color} w-0 group-hover:w-full transition-all duration-1000 ease-out`} />
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Stats Section */}
-          <div className="flex flex-wrap justify-center gap-6 mt-16 justify-items-center">
-            {stats.map((stat, index) => (
-              <div 
-                key={index}
-                className="text-center p-6 bg-card/50 border border-primary/20 hover:border-primary transition-all duration-300 animate-fade-in"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <div 
-                  className="text-3xl md:text-4xl font-bold text-primary mb-2 font-orbitron"
-                >
-                  {stat.value}
-                </div>
-                <div className="text-sm text-muted-foreground uppercase tracking-wider">
-                  {t(stat.labelKey)}
                 </div>
               </div>
             ))}

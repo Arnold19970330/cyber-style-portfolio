@@ -54,7 +54,7 @@ const Navigation = () => {
                 e.preventDefault();
                 scrollToSection("#");
               }}
-              className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold neon-text cursor-pointer font-orbitron whitespace-nowrap flex-shrink min-w-0"
+              className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold neon-text-logo cursor-pointer font-orbitron whitespace-nowrap flex-shrink min-w-0"
               aria-label={t("navAria.logo")}
             >
               <span className="text-primary">&lt;</span>
@@ -74,7 +74,7 @@ const Navigation = () => {
                     e.preventDefault();
                     scrollToSection(item.href);
                   }}
-                  className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors relative group font-orbitron"
+                  className="text-sm font-semibold text-muted-foreground hover:text-primary transition-colors relative group"
                   aria-label={t("navAria.navigate", {
                     section: t(item.labelKey),
                   })}
@@ -122,7 +122,7 @@ const Navigation = () => {
                 e.preventDefault();
                 scrollToSection(item.href);
               }}
-              className="text-2xl font-bold text-foreground hover:text-primary transition-colors font-orbitron"
+              className="text-2xl font-semibold text-foreground hover:text-primary transition-colors"
             >
               {t(item.labelKey)}
             </a>

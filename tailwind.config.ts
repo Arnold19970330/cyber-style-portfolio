@@ -100,10 +100,10 @@ export default {
         },
         "pulse-glow": {
           "0%, 100%": {
-            boxShadow: "0 0 20px hsl(190 100% 50% / 0.5)"
+            boxShadow: "0 0 12px hsl(190 100% 50% / 0.25)"
           },
           "50%": {
-            boxShadow: "0 0 40px hsl(190 100% 50% / 0.8)"
+            boxShadow: "0 0 24px hsl(190 100% 50% / 0.4)"
           }
         },
         "glitch": {

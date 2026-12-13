@@ -141,14 +141,20 @@ All colors MUST be HSL.
   }
 
   /* Neon Text */
+  /* Címek: a korábbi glow kb. 20%-a, hogy olvashatóbb legyen */
   .neon-text {
+    text-shadow: 0 0 20px hsl(190 100% 50% / 0.1), 0 0 40px hsl(190 100% 50% / 0.06);
+  }
+
+  /* Logó: az eredeti, erős glow */
+  .neon-text-logo {
     text-shadow: var(--glow-primary);
   }
 
   /* Cyber Border */
   .cyber-border {
     border: 1px solid hsl(var(--border));
-    box-shadow: var(--glow-primary);
+    box-shadow: 0 0 12px hsl(190 100% 50% / 0.2), 0 0 24px hsl(190 100% 50% / 0.1);
   }
 
   /* Float Animation */

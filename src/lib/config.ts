@@ -1,3 +1,6 @@
+// Kapcsolati e-mail cím: csak itt kell átírni, mindenhol ezt használja az oldal.
+export const CONTACT_EMAIL = "tinkodev@gmail.com";
+
 // API Configuration
 export const API_CONFIG = {
   baseUrl: import.meta.env.VITE_API_URL || "https://cyber-style-portfolio.onrender.com",

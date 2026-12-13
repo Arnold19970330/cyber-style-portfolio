@@ -1,15 +1,15 @@
 export const en = {
   meta: {
-    title: "Arnold Portfolio — Full Stack Developer",
+    title: "Arnold Galaczi – Laravel & React Developer",
     description:
-      "Cyberpunk portfolio showcasing modern web development, projects, and contact.",
+      "Full stack developer building webshops, web apps and business systems with Laravel and React.",
   },
   nav: {
-    home: "HOME",
-    about: "ABOUT",
-    projects: "PROJECTS",
-    skills: "SKILLS",
-    contact: "CONTACT",
+    home: "Home",
+    about: "About",
+    projects: "Projects",
+    skills: "Skills",
+    contact: "Contact",
   },
   navAria: {
     main: "Main navigation",
@@ -26,15 +26,17 @@ export const en = {
   hero: {
     role: "FULL STACK DEVELOPER",
     desc: {
-      pre: "Crafting ",
-      highlight: "digital experiences",
-      mid: " at the intersection of ",
-      design: "design",
-      and: " and ",
-      technology: "technology.",
+      pre: "",
+      highlight: "Laravel",
+      mid: " & ",
+      design: "React",
+      and: " developer. I build webshops, web applications and internal business systems – ",
+      technology: "in Hungarian, Romanian and English.",
     },
     ctaProjects: "VIEW PROJECTS",
     ctaContact: "GET IN TOUCH",
+    ctaResume: "RESUME",
+    ariaResume: "Open resume (PDF)",
     scroll: "Scroll",
     ariaProjects: "Scroll to projects section",
     ariaContact: "Scroll to contact section",
@@ -44,18 +46,17 @@ export const en = {
     kicker: "// About Me",
     title: "FULL STACK ",
     titleAccent: "DEVELOPER",
-    p1: "My passion is ",
-    p1a: "full stack development",
-    p1b: " and using ",
-    p1c: "modern technologies",
-    p1d:
-      ". I create web applications that are not only beautiful, but also ",
-    p1e: " efficient",
-    p1f: " and user-friendly.",
-    p2:
-      "I specialize in React and TypeScript-based development, where I use the latest tools and libraries to create modern, scalable solutions. I believe that clean code and good UX go hand in hand.",
+    p1: "I'm a full stack developer working mainly with ",
+    p1a: "Laravel",
+    p1b: " and ",
+    p1c: "React / Next.js",
+    p1d: ". I build webshops, web applications and internal business systems, ",
+    p1e: "from the backend to the user interface",
+    p1f: ".",
+    p2: "I care about clean, maintainable code and good user experience.",
     years: "5+ YEARS",
     experience: "Experience",
+    photoAlt: "Portrait of Arnold Galaczi",
     highlights: {
       cleanCode: { title: "Clean Code", desc: "Maintainable, scalable solutions" },
       modernDesign: { title: "Modern Design", desc: "Stunning user interfaces" },
@@ -78,76 +79,78 @@ export const en = {
       company: "Developer in the team",
     },
     live: "Live site",
+    privatePlatform: "Private research platform",
+    smallerTitle: "Smaller projects",
     code: "Source code",
     screenshotAlt: "Screenshot of {{title}}",
     items: {
       weather: {
-        title: "WEATHER APP",
+        title: "Weather App",
         category: "WEB APP",
         description:
           "React weather app with current conditions for a location using the OpenWeatherMap API.",
       },
       todo: {
-        title: "TODO APP",
+        title: "Todo App",
         category: "WEB APP",
         description: "Todo app to add, edit, and delete tasks.",
       },
       movie: {
-        title: "MOVIE APP",
+        title: "Movie App",
         category: "WEB APP",
         description:
           "Browse and discover movies with search and detailed information.",
       },
       quizGenerator: {
-        title: "AI QUIZ GENERATOR",
+        title: "AI Quiz Generator",
         category: "FULL STACK",
         description:
           "AI-powered quiz generator that creates custom quizzes on any topic using the Anthropic API, with MongoDB storage and a full React frontend.",
       },
       harryPotter: {
-        title: "HARRY POTTER QUIZ",
+        title: "Harry Potter Quiz",
         category: "FULL STACK",
         description:
           "Interactive Harry Potter quiz with client–server architecture.",
       },
       meska: {
-        title: "MESKA",
+        title: "Meska",
         category: "FULL STACK",
         description:
           "Worked on the platform as a developer: feature development and maintenance in a PHP / React stack.",
       },
       transylvania: {
-        title: "TRANSYLVANIAN WONDERS",
+        title: "Transylvanian Wonders",
         category: "FULL STACK",
         description:
           "Tour booking for Transylvania: reservations, guides, and booking management.",
       },
       programEvenimente: {
-        title: "PROGRAME EVENIMENTE",
+        title: "Programe Evenimente",
         category: "WEB APP",
         description:
           "Event discovery platform for Romania: concerts, theatre, festivals and family events by city, category and date, with a trilingual (RO/HU/EN) interface and event submission for organizers.",
       },
       agrohof: {
-        title: "AGROHOF",
+        title: "AgroHof",
         category: "WEBSHOP",
         description:
           "Development and maintenance of an agricultural machinery webshop: new features, bug fixes, Livewire components.",
       },
       aiResearch: {
-        title: "AI & PSYCHOLOGY RESEARCH",
+        title: "AI & Psychology Research",
         category: "RESEARCH",
         description:
           "ESAS research portal: consent flow, multi-part questionnaire, secure handling, and participant information.",
       },
       blogSystem: {
-        title: "BLOG SYSTEM",
+        title: "Blog System",
         category: "FULL STACK",
         description:
           "Node.js-based blog system with separate backend and frontend parts built with modern web technologies.",
       },
       aiHasznalat: {
-        title: "AI USAGE",
+        title: "AI Usage",
         category: "WEB APP",
         description:
           "AI tools directory and blog featuring the best artificial intelligence tools, guides, and news in one place.",
@@ -168,9 +171,22 @@ export const en = {
       devops: "DevOps & Deployment",
       version: "Version Control & Collaboration",
     },
-    stats: {
-      commits: "Code Commits",
-      coffee: "Coffee Consumed",
+  },
+  workflow: {
+    kicker: "// Collaboration",
+    title: "HOW I ",
+    titleAccent: "WORK",
+    steps: {
+      consult: { title: "Consultation", desc: "We discuss your needs and goals." },
+      spec: { title: "Specification", desc: "We define the scope, timeline and cost." },
+      dev: { title: "Development", desc: "I work in small, transparent steps with regular updates." },
+      handover: { title: "Handover & support", desc: "After launch I help with fixes and further development." },
+    },
+    aiToolsLabel: "AI tools I work with",
+    info: {
+      languages: { label: "Languages", value: "Hungarian · Romanian · English" },
+      workType: { label: "Work type", value: "Freelance, part-time or project-based – remote" },
+      billing: { label: "Invoicing", value: "I invoice as a company (Galaxy Informatics SRL)" },
     },
   },
   contact: {
@@ -182,6 +198,8 @@ export const en = {
     name: "Name",
     namePh: "Your name",
     email: "Email",
+    emailAria: "Send email to {{email}}",
+    replyTime: "I usually reply within 24 hours.",
     emailPh: "your.email@example.com",
     message: "Message",
     messagePh: "Tell me about your project...",
@@ -214,7 +232,7 @@ export const en = {
     },
   },
   footer: {
-    tagline: "Crafting digital experiences at the intersection of design and technology.",
+    tagline: "Laravel & React development – webshops, web apps, business systems.",
     quick: "QUICK LINKS",
     connect: "CONNECT",
     about: "About",

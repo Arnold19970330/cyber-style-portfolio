@@ -7,6 +7,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 const About = lazy(() => import("@/components/About"));
 const Projects = lazy(() => import("@/components/Projects"));
 const Skills = lazy(() => import("@/components/Skills"));
+const HowIWork = lazy(() => import("@/components/HowIWork"));
 const Contact = lazy(() => import("@/components/Contact"));
 const Footer = lazy(() => import("@/components/Footer"));
 
@@ -31,6 +32,7 @@ const Index = () => {
         <About />
         <Projects />
         <Skills />
+        <HowIWork />
         <Contact />
         <Footer />
       </Suspense>

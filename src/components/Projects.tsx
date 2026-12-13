@@ -13,6 +13,7 @@ import weatherImg from "@/assets/projects/weather.webp";
 
 // A Transylvanian Wonders, a Todo app és a Harry Potter quiz ideiglenesen le van véve; a fordítások
 // megmaradtak, így visszatenni csak egy bejegyzés ebbe a listába.
+// A "smaller: true" projektek nem a fő rácsban, hanem a szekció alján, a "Kisebb projektek" blokkban jelennek meg.
 type ProjectType = "own" | "company";
 
 // Sorrend: mindig előbb a céges ("company"), utána a saját ("own") projektek.
@@ -37,6 +38,17 @@ const PROJECT_DEFS = [
     tech: ["PHP", "SQL", "React", "Tailwind CSS", "HTML", "CSS"],
   },
   {
+    id: "aiResearch" as const,
+    type: "company" as ProjectType,
+    color: "primary",
+    image: aiResearchImg,
+    githubUrl: null,
+    liveUrl: null,
+    // Nincs nyilvános élő oldal: a gomb helyén halvány felirat jelenik meg.
+    privatePlatform: true,
+    tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
+  },
+  {
     id: "programEvenimente" as const,
     type: "own" as ProjectType,
     color: "accent",
@@ -44,15 +56,6 @@ const PROJECT_DEFS = [
     githubUrl: null,
     liveUrl: "https://programevenimente.ro/",
     tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-  },
-  {
-    id: "aiResearch" as const,
-    type: "own" as ProjectType,
-    color: "primary",
-    image: aiResearchImg,
-    githubUrl: null,
-    liveUrl: null,
-    tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
   },
   {
     id: "aiHasznalat" as const,
@@ -79,6 +82,7 @@ const PROJECT_DEFS = [
     image: weatherImg,
     githubUrl: "https://github.com/Arnold19970330/react-weather-app",
     liveUrl: "https://react-weather-l5wjvkt52-arnold19970330s-projects.vercel.app/",
+    smaller: true,
     tech: ["React", "TypeScript", "OpenWeatherMap API", "Tailwind CSS", "Vite"],
   },
   {
@@ -88,6 +92,7 @@ const PROJECT_DEFS = [
     image: movieImg,
     githubUrl: "https://github.com/Arnold19970330/react-movie-app",
     liveUrl: "https://react-movie-app-one-gilt.vercel.app/",
+    smaller: true,
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
   },
 ];
@@ -171,18 +176,57 @@ const Projects = memo(() => {
         image: def.image,
         githubUrl: def.githubUrl,
         liveUrl: def.liveUrl,
+        privatePlatform: def.privatePlatform ?? false,
+        smaller: def.smaller ?? false,
       })),
     [t],
   );
 
+  const mainProjects = projects.filter((project) => !project.smaller);
+  const smallerProjects = projects.filter((project) => project.smaller);
+
+  const renderLinks = (project: (typeof projects)[number]) => (
+    <div className="flex flex-wrap items-center gap-3 mt-auto">
+      {project.liveUrl ? (
+        <Button
+          asChild
+          size="sm"
+          className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
+        >
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+            <ExternalLink className="w-4 h-4" aria-hidden="true" />
+            {t("projects.live")}
+          </a>
+        </Button>
+      ) : (
+        project.privatePlatform && (
+          <span className="text-sm text-muted-foreground/70 italic">{t("projects.privatePlatform")}</span>
+        )
+      )}
+      {project.githubUrl && (
+        <Button
+          asChild
+          size="sm"
+          variant="outline"
+          className="border-primary/40 text-foreground hover:border-primary hover:text-primary"
+        >
+          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+            <Github className="w-4 h-4" aria-hidden="true" />
+            {t("projects.code")}
+          </a>
+        </Button>
+      )}
+    </div>
+  );
+
   return (
-    <section id="projects" className="py-24 relative overflow-hidden bg-background/50">
+    <section id="projects" className="py-12 md:py-14 relative overflow-hidden bg-background/50">
       <div className="absolute inset-0 cyber-grid opacity-20" />
 
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-7xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16 animate-fade-in">
+          <div className="text-center mb-10 md:mb-12 animate-fade-in">
             <div className="inline-block mb-4">
               <span className="text-primary text-sm uppercase tracking-widest font-orbitron">
                 {t("projects.kicker")}
@@ -194,14 +238,14 @@ const Projects = memo(() => {
               {t("projects.title")}
               <span className="text-accent">{t("projects.titleAccent")}</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
               {t("projects.subtitle")}
             </p>
           </div>
 
           {/* Projects Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => {
+            {mainProjects.map((project, index) => {
               const colors = getColorClasses(project.color);
               const coverUrl = project.liveUrl ?? project.githubUrl;
               const cover = project.image ? (
@@ -257,12 +301,12 @@ const Projects = memo(() => {
 
                   {/* Content */}
                   <div className="flex flex-col flex-1 p-6">
-                    <h3 className="text-xl font-bold mb-1 text-foreground group-hover:text-primary transition-colors font-orbitron">
+                    <h3 className="text-xl font-semibold mb-1 text-foreground group-hover:text-primary transition-colors">
                       {project.title}
                     </h3>
                     <p className="text-xs text-muted-foreground/70 mb-3">{project.role}</p>
 
-                    <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
+                    <p className="text-sm text-gray-300 mb-6 leading-relaxed">
                       {project.description}
                     </p>
 
@@ -278,33 +322,7 @@ const Projects = memo(() => {
                     </div>
 
                     {/* Links */}
-                    <div className="flex flex-wrap gap-3 mt-auto">
-                      {project.liveUrl && (
-                        <Button
-                          asChild
-                          size="sm"
-                          className="bg-primary text-primary-foreground hover:bg-primary/90 font-semibold"
-                        >
-                          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                            <ExternalLink className="w-4 h-4" aria-hidden="true" />
-                            {t("projects.live")}
-                          </a>
-                        </Button>
-                      )}
-                      {project.githubUrl && (
-                        <Button
-                          asChild
-                          size="sm"
-                          variant="outline"
-                          className="border-primary/40 text-foreground hover:border-primary hover:text-primary"
-                        >
-                          <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                            <Github className="w-4 h-4" aria-hidden="true" />
-                            {t("projects.code")}
-                          </a>
-                        </Button>
-                      )}
-                    </div>
+                    {renderLinks(project)}
                   </div>
 
                   {/* Bottom glow effect */}
@@ -313,6 +331,27 @@ const Projects = memo(() => {
               );
             })}
           </div>
+
+          {/* Smaller projects */}
+          {smallerProjects.length > 0 && (
+            <div className="mt-12 animate-fade-in">
+              <h3 className="text-xl font-semibold text-foreground mb-4">{t("projects.smallerTitle")}</h3>
+              <ul className="grid md:grid-cols-2 gap-4">
+                {smallerProjects.map((project) => (
+                  <li
+                    key={project.id}
+                    className="flex flex-col gap-4 bg-card border border-primary/20 p-5 hover:border-primary transition-colors duration-300"
+                  >
+                    <div>
+                      <h4 className="font-semibold text-foreground">{project.title}</h4>
+                      <p className="text-sm text-gray-300 mt-1">{project.description}</p>
+                    </div>
+                    {renderLinks(project)}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </div>
       </div>
     </section>

@@ -81,6 +81,22 @@ const Hero = () => {
             >
               {t("hero.ctaContact")}
             </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="w-full sm:w-auto border-primary/40 text-foreground hover:border-primary hover:text-primary bg-transparent font-semibold px-8 py-6 text-lg font-orbitron"
+            >
+              <a
+                href="/cv/galaczi-arnold-cv.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                aria-label={t("hero.ariaResume")}
+              >
+                {t("hero.ctaResume")}
+              </a>
+            </Button>
           </div>
         </div>
       </div>

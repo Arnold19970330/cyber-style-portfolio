@@ -2,16 +2,16 @@ import type { Messages } from "./en";
 
 export const hu: Messages = {
   meta: {
-    title: "Galaczi Arnold portfólió — Full stack fejlesztő",
+    title: "Galaczi Arnold – Laravel és React fejlesztő",
     description:
-      "Kiber stílusú portfólió: modern webfejlesztés, projektek és elérhetőség.",
+      "Galaczi Arnold full stack fejlesztő: Laravel és React alapú webshopok, webalkalmazások és céges rendszerek. Magyar, román és angol nyelven.",
   },
   nav: {
-    home: "KEZDŐLAP",
-    about: "RÓLAM",
-    projects: "PROJEKTEK",
-    skills: "KÉSZSÉGEK",
-    contact: "KAPCSOLAT",
+    home: "Kezdőlap",
+    about: "Rólam",
+    projects: "Projektek",
+    skills: "Készségek",
+    contact: "Kapcsolat",
   },
   navAria: {
     main: "Fő navigáció",
@@ -28,15 +28,17 @@ export const hu: Messages = {
   hero: {
     role: "FULL STACK FEJLESZTŐ",
     desc: {
-      pre: "Digitális ",
-      highlight: "élményeket alkotok",
-      mid: " a ",
-      design: "design",
-      and: " és a ",
-      technology: "technológia metszéspontján.",
+      pre: "",
+      highlight: "Laravel",
+      mid: " és ",
+      design: "React",
+      and: " fejlesztő. Webshopokat, webalkalmazásokat és belső céges rendszereket építek – ",
+      technology: "magyarul, románul és angolul.",
     },
     ctaProjects: "PROJEKTEK",
     ctaContact: "ÍRJ NEKEM",
+    ctaResume: "ÖNÉLETRAJZ",
+    ariaResume: "Önéletrajz megnyitása (PDF)",
     scroll: "Görgess",
     ariaProjects: "Görgess a projektekhez",
     ariaContact: "Görgess a kapcsolathoz",
@@ -46,17 +48,17 @@ export const hu: Messages = {
     kicker: "// Rólam",
     title: "FULL STACK ",
     titleAccent: "FEJLESZTŐ",
-    p1: "A szenvedélyem a ",
-    p1a: "full stack fejlesztés",
-    p1b: ", és szeretek ",
-    p1c: "modern technológiákkal",
-    p1d: " dolgozni. Olyan webalkalmazásokat készítek, amelyek nemcsak szépek, hanem ",
-    p1e: "hatékonyak",
-    p1f: " és felhasználóbarátok is.",
-    p2:
-      "React és TypeScript alapon fejlesztek, a legfrissebb eszközökkel és könyvtárakkal. Hiszem, hogy a tiszta kód és a jó UX együtt jár.",
+    p1: "Full stack fejlesztő vagyok, főként ",
+    p1a: "Laravel",
+    p1b: " és ",
+    p1c: "React / Next.js",
+    p1d: " alapon dolgozom. Webshopokat, webalkalmazásokat és belső céges rendszereket fejlesztek, ",
+    p1e: "a backendtől a felhasználói felületig",
+    p1f: ".",
+    p2: "Fontos számomra a tiszta, karbantartható kód és a jó felhasználói élmény.",
     years: "5+ ÉV",
     experience: "Tapasztalat",
+    photoAlt: "Galaczi Arnold portréfotója",
     highlights: {
       cleanCode: { title: "Tiszta kód", desc: "Fenntartható, skálázható megoldások" },
       modernDesign: { title: "Modern design", desc: "Letisztult felületek" },
@@ -79,76 +81,78 @@ export const hu: Messages = {
       company: "Fejlesztő a csapatban",
     },
     live: "Élő oldal",
+    privatePlatform: "Zárt kutatási platform",
+    smallerTitle: "Kisebb projektek",
     code: "Forráskód",
     screenshotAlt: "Képernyőkép: {{title}}",
     items: {
       weather: {
-        title: "IDŐJÁRÁS ALKALMAZÁS",
+        title: "Időjárás alkalmazás",
         category: "WEB APP",
         description:
           "React időjárás-app aktuális adatokkal egy helyszínre, OpenWeatherMap API-val.",
       },
       todo: {
-        title: "TEENDŐK",
+        title: "Teendők",
         category: "WEB APP",
         description: "Teendőlista: hozzáadás, szerkesztés és törlés.",
       },
       movie: {
-        title: "FILM APP",
+        title: "Film app",
         category: "WEB APP",
         description:
           "Filmek böngészése és keresése részletes információkkal.",
       },
       quizGenerator: {
-        title: "AI KVÍZGENERÁTOR",
+        title: "AI kvízgenerátor",
         category: "FULL STACK",
         description:
           "AI-alapú kvízgenerátor, amely az Anthropic API segítségével bármilyen témában egyedi kvízeket készít, MongoDB tárolással és React frontenddel.",
       },
       harryPotter: {
-        title: "HARRY POTTER KVÍZ",
+        title: "Harry Potter kvíz",
         category: "FULL STACK",
         description:
           "Interaktív Harry Potter kvíz kliens–szerver architektúrával.",
       },
       meska: {
-        title: "MESKA",
+        title: "Meska",
         category: "FULL STACK",
         description:
           "Fejlesztőként dolgoztam a platformon: funkciófejlesztés és karbantartás PHP / React környezetben.",
       },
       transylvania: {
-        title: "TRANSYLVANIAN WONDERS",
+        title: "Transylvanian Wonders",
         category: "FULL STACK",
         description:
           "Erdélyi túrafoglalás: foglalások, útmutatók és foglaláskezelés.",
       },
       programEvenimente: {
-        title: "PROGRAME EVENIMENTE",
+        title: "Programe Evenimente",
         category: "WEB APP",
         description:
           "Romániai eseménykereső: koncertek, színház, fesztiválok és családi programok városok, kategóriák és dátum szerint, háromnyelvű (RO/HU/EN) felülettel és szervezői eseménybeküldéssel.",
       },
       agrohof: {
-        title: "AGROHOF",
+        title: "AgroHof",
         category: "WEBSHOP",
         description:
           "Mezőgazdasági gépek webshopjának fejlesztése és karbantartása: új funkciók, hibajavítások, Livewire komponensek.",
       },
       aiResearch: {
-        title: "AI ÉS PSZICHOLÓGIAI KUTATÁS",
+        title: "AI és pszichológiai kutatás",
         category: "KUTATÁS",
         description:
           "ESAS kutatási portál: beleegyezés, többlépcsős kérdőív, biztonságos adatkezelés és résztvevői információ.",
       },
       blogSystem: {
-        title: "BLOG RENDSZER",
+        title: "Blogrendszer",
         category: "FULL STACK",
         description:
           "Node.js alapú blogrendszer külön backend és frontend résszel, modern webes technológiákkal.",
       },
       aiHasznalat: {
-        title: "AI HASZNÁLAT",
+        title: "AI használat",
         category: "WEB APP",
         description:
           "AI eszközök könyvtára és blog – fedezd fel a legjobb mesterséges intelligencia eszközöket, útmutatókat és híreket egy helyen.",
@@ -169,9 +173,22 @@ export const hu: Messages = {
       devops: "DevOps és üzemeltetés",
       version: "Verziókezelés és együttműködés",
     },
-    stats: {
-      commits: "Commitok",
-      coffee: "Elfogyasztott kávé",
+  },
+  workflow: {
+    kicker: "// Együttműködés",
+    title: "HOGYAN ",
+    titleAccent: "DOLGOZOM",
+    steps: {
+      consult: { title: "Egyeztetés", desc: "Megbeszéljük az igényeket és a célokat." },
+      spec: { title: "Specifikáció", desc: "Pontosítjuk a feladatot, a határidőt és a költséget." },
+      dev: { title: "Fejlesztés", desc: "Kis, átlátható lépésekben haladok, rendszeres visszajelzéssel." },
+      handover: { title: "Átadás és támogatás", desc: "Élesítés után is segítek a hibajavításban és a továbbfejlesztésben." },
+    },
+    aiToolsLabel: "AI eszközök a munkában",
+    info: {
+      languages: { label: "Nyelvek", value: "Magyar · Román · Angol" },
+      workType: { label: "Munkaforma", value: "Freelance, részmunkaidő vagy projektalapú – remote" },
+      billing: { label: "Számlázás", value: "Cégként számlázok (Galaxy Informatics SRL)" },
     },
   },
   contact: {
@@ -183,6 +200,8 @@ export const hu: Messages = {
     name: "Név",
     namePh: "A neved",
     email: "E-mail",
+    emailAria: "E-mail küldése: {{email}}",
+    replyTime: "Általában 24 órán belül válaszolok.",
     emailPh: "pelda@email.com",
     message: "Üzenet",
     messagePh: "Mesélj a projektről...",
@@ -215,7 +234,7 @@ export const hu: Messages = {
     },
   },
   footer: {
-    tagline: "Digitális élmények a design és a technológia találkozásánál.",
+    tagline: "Laravel és React fejlesztés – webshopok, webappok, céges rendszerek.",
     quick: "GYORS LINKEK",
     connect: "KAPCSOLAT",
     about: "Rólam",

@@ -6,9 +6,9 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Github, Linkedin, Mail, Twitter, Globe, Loader2 } from "lucide-react";
+import { Github, Linkedin, Mail, Globe, Loader2 } from "lucide-react";
 import { toast } from "sonner";
-import { getApiUrl } from "@/lib/config";
+import { CONTACT_EMAIL, getApiUrl } from "@/lib/config";
 import { useI18n } from "@/i18n/context";
 
 type ContactFormValues = {
@@ -200,18 +200,17 @@ const Contact = () => {
   const socialLinks = [
     { icon: Github, label: "GitHub", href: "https://github.com/Arnold19970330?tab=repositories", color: "primary" },
     { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/arnold-galaczi-63793a225/", color: "accent" },
-    { icon: Twitter, label: "Twitter", href: "https://x.com/tinkodev", color: "cyber-purple" },
-    { icon: Mail, label: "Email", href: "mailto:tinkodev@gmail.com", color: "primary" }
+    { icon: Mail, label: "Email", href: `mailto:${CONTACT_EMAIL}`, color: "primary" }
   ];
 
   return (
-    <section id="contact" className="py-24 relative overflow-hidden bg-background/50" aria-labelledby="contact-heading">
+    <section id="contact" className="py-12 md:py-14 relative overflow-hidden bg-background/50" aria-labelledby="contact-heading">
       <div className="absolute inset-0 cyber-grid opacity-20" aria-hidden="true" />
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-5xl mx-auto">
           {/* Section Header */}
-          <div className="text-center mb-16 animate-fade-in">
+          <div className="text-center mb-10 md:mb-12 animate-fade-in">
             <div className="inline-block mb-4">
               <span className="text-primary text-sm uppercase tracking-widest font-orbitron">
                 {t("contact.kicker")}
@@ -224,8 +223,11 @@ const Contact = () => {
               {t("contact.title")}
               <span className="text-accent">{t("contact.titleAccent")}</span>
             </h2>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg text-gray-300 max-w-2xl mx-auto">
               {t("contact.subtitle")}
+            </p>
+            <p className="text-sm text-muted-foreground mt-3">
+              {t("contact.replyTime")}
             </p>
           </div>
 
@@ -248,11 +250,11 @@ const Contact = () => {
                     <div>
                       <p className="text-sm text-muted-foreground uppercase tracking-wider mb-1">{t("contact.email")}</p>
                       <a 
-                        href="mailto:tinkodev@gmail.com" 
+                        href={`mailto:${CONTACT_EMAIL}`}
                         className="text-foreground hover:text-primary transition-colors"
-                        aria-label="Send email to tinkodev@gmail.com"
+                        aria-label={t("contact.emailAria", { email: CONTACT_EMAIL })}
                       >
-                       tinkodev@gmail.com
+                        {CONTACT_EMAIL}
                       </a>
                     </div>
                   </div>
