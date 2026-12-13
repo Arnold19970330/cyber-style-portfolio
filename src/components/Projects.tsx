@@ -4,24 +4,59 @@ import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/context";
 import aiResearchImg from "@/assets/projects/ai-research.webp";
 import aiUsageImg from "@/assets/projects/ai-usage.webp";
+import programEvenimenteImg from "@/assets/projects/program-evenimente.webp";
+import agrohofImg from "@/assets/projects/agrohof.webp";
 import quizGeneratorImg from "@/assets/projects/quiz-generator.webp";
 import meskaImg from "@/assets/projects/meska.webp";
 import movieImg from "@/assets/projects/movie.webp";
 import weatherImg from "@/assets/projects/weather.webp";
 
-// A Transylvanian Wonders ideiglenesen le van véve; a fordítások megmaradtak, így
-// visszatenni csak egy bejegyzés ebbe a listába.
+// A Transylvanian Wonders, a Todo app és a Harry Potter quiz ideiglenesen le van véve; a fordítások
+// megmaradtak, így visszatenni csak egy bejegyzés ebbe a listába.
+type ProjectType = "own" | "company";
+
+// Sorrend: mindig előbb a céges ("company"), utána a saját ("own") projektek.
+// A komponens ezt rendezéssel is kikényszeríti, így egy új projekt helye csak a típusán múlik.
 const PROJECT_DEFS = [
   {
+    id: "agrohof" as const,
+    type: "company" as ProjectType,
+    color: "primary",
+    image: agrohofImg,
+    githubUrl: null,
+    liveUrl: "https://agrohof.hu/",
+    tech: ["Laravel", "PHP", "Livewire", "Alpine.js", "Tailwind CSS"],
+  },
+  {
+    id: "meska" as const,
+    type: "company" as ProjectType,
+    color: "accent",
+    image: meskaImg,
+    githubUrl: null,
+    liveUrl: "https://www.meska.hu/",
+    tech: ["PHP", "SQL", "React", "Tailwind CSS", "HTML", "CSS"],
+  },
+  {
+    id: "programEvenimente" as const,
+    type: "own" as ProjectType,
+    color: "accent",
+    image: programEvenimenteImg,
+    githubUrl: null,
+    liveUrl: "https://programevenimente.ro/",
+    tech: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+  },
+  {
     id: "aiResearch" as const,
+    type: "own" as ProjectType,
     color: "primary",
     image: aiResearchImg,
     githubUrl: null,
-    liveUrl: "https://airesearch.esas.hu/",
+    liveUrl: null,
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
   },
   {
     id: "aiHasznalat" as const,
+    type: "own" as ProjectType,
     color: "primary",
     image: aiUsageImg,
     githubUrl: null,
@@ -30,6 +65,7 @@ const PROJECT_DEFS = [
   },
   {
     id: "quizGenerator" as const,
+    type: "own" as ProjectType,
     color: "accent",
     image: quizGeneratorImg,
     githubUrl: null,
@@ -38,6 +74,7 @@ const PROJECT_DEFS = [
   },
   {
     id: "weather" as const,
+    type: "own" as ProjectType,
     color: "primary",
     image: weatherImg,
     githubUrl: "https://github.com/Arnold19970330/react-weather-app",
@@ -45,38 +82,25 @@ const PROJECT_DEFS = [
     tech: ["React", "TypeScript", "OpenWeatherMap API", "Tailwind CSS", "Vite"],
   },
   {
-    id: "todo" as const,
-    color: "accent",
-    image: null,
-    githubUrl: "https://github.com/Arnold19970330/react-todo-app",
-    liveUrl: null,
-    tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
-  },
-  {
     id: "movie" as const,
+    type: "own" as ProjectType,
     color: "cyber-purple",
     image: movieImg,
     githubUrl: "https://github.com/Arnold19970330/react-movie-app",
     liveUrl: "https://react-movie-app-one-gilt.vercel.app/",
     tech: ["React", "TypeScript", "Tailwind CSS", "Vite"],
   },
-  {
-    id: "harryPotter" as const,
-    color: "primary",
-    image: null,
-    githubUrl: "https://github.com/Arnold19970330/Harry-potter-quiz",
-    liveUrl: null,
-    tech: ["React", "TypeScript", "Node.js", "Express"],
-  },
-  {
-    id: "meska" as const,
-    color: "accent",
-    image: meskaImg,
-    githubUrl: null,
-    liveUrl: "https://www.meska.hu/",
-    tech: ["PHP", "SQL", "React", "Tailwind CSS", "HTML", "CSS"],
-  },
 ];
+
+// A típuscímke a kategória-címkék színeitől (primary/accent/cyber-purple) eltérő színt kap.
+const TYPE_BADGE_CLASSES: Record<ProjectType, string> = {
+  own: "border-yellow-300/40 text-yellow-300",
+  company: "border-pink-400/40 text-pink-400",
+};
+
+// A céges projektek mindig elöl; típuson belül a PROJECT_DEFS sorrendje marad (stabil rendezés).
+const TYPE_ORDER: Record<ProjectType, number> = { company: 0, own: 1 };
+const SORTED_PROJECT_DEFS = [...PROJECT_DEFS].sort((a, b) => TYPE_ORDER[a.type] - TYPE_ORDER[b.type]);
 
 const getColorClasses = (color: string) => {
   switch (color) {
@@ -134,12 +158,15 @@ const Projects = memo(() => {
 
   const projects = useMemo(
     () =>
-      PROJECT_DEFS.map((def) => ({
+      SORTED_PROJECT_DEFS.map((def) => ({
         id: def.id,
         title: t(`projects.items.${def.id}.title`),
         category: t(`projects.items.${def.id}.category`),
         description: t(`projects.items.${def.id}.description`),
         tech: def.tech,
+        type: def.type,
+        typeLabel: t(`projects.types.${def.type}`),
+        role: t(`projects.roles.${def.type}`),
         color: def.color,
         image: def.image,
         githubUrl: def.githubUrl,
@@ -211,11 +238,18 @@ const Projects = memo(() => {
                     ) : (
                       cover
                     )}
-                    <span
-                      className={`absolute top-3 left-3 text-xs px-3 py-1 border ${colors.border} ${colors.text} bg-background/85 backdrop-blur-sm uppercase tracking-wider font-orbitron`}
-                    >
-                      {project.category}
-                    </span>
+                    <div className="absolute top-3 left-3 flex flex-wrap gap-2">
+                      <span
+                        className={`text-xs px-3 py-1 border ${colors.border} ${colors.text} bg-background/85 backdrop-blur-sm uppercase tracking-wider font-orbitron`}
+                      >
+                        {project.category}
+                      </span>
+                      <span
+                        className={`text-xs px-3 py-1 border ${TYPE_BADGE_CLASSES[project.type]} bg-background/85 backdrop-blur-sm uppercase tracking-wider font-orbitron`}
+                      >
+                        {project.typeLabel}
+                      </span>
+                    </div>
                   </div>
 
                   {/* Top accent line */}
@@ -223,9 +257,10 @@ const Projects = memo(() => {
 
                   {/* Content */}
                   <div className="flex flex-col flex-1 p-6">
-                    <h3 className="text-xl font-bold mb-3 text-foreground group-hover:text-primary transition-colors font-orbitron">
+                    <h3 className="text-xl font-bold mb-1 text-foreground group-hover:text-primary transition-colors font-orbitron">
                       {project.title}
                     </h3>
+                    <p className="text-xs text-muted-foreground/70 mb-3">{project.role}</p>
 
                     <p className="text-sm text-muted-foreground mb-6 leading-relaxed">
                       {project.description}

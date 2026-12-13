@@ -69,7 +69,15 @@ export const hu: Messages = {
     title: "KIEMELT ",
     titleAccent: "PROJEKTEK",
     subtitle:
-      "Válogatás a legutóbbi munkáimból: webfejlesztés, UI/UX és modern eszközök.",
+      "Saját projektek és céges munkák, ahol fejlesztőként dolgoztam.",
+    types: {
+      own: "SAJÁT",
+      company: "CÉGES",
+    },
+    roles: {
+      own: "Tervezés és fejlesztés",
+      company: "Fejlesztő a csapatban",
+    },
     live: "Élő oldal",
     code: "Forráskód",
     screenshotAlt: "Képernyőkép: {{title}}",
@@ -107,13 +115,25 @@ export const hu: Messages = {
         title: "MESKA",
         category: "FULL STACK",
         description:
-          "Full stack alkalmazás PHP és SQL háttérrel, React fronttal és egyedi UI-val.",
+          "Fejlesztőként dolgoztam a platformon: funkciófejlesztés és karbantartás PHP / React környezetben.",
       },
       transylvania: {
         title: "TRANSYLVANIAN WONDERS",
         category: "FULL STACK",
         description:
           "Erdélyi túrafoglalás: foglalások, útmutatók és foglaláskezelés.",
+      },
+      programEvenimente: {
+        title: "PROGRAME EVENIMENTE",
+        category: "WEB APP",
+        description:
+          "Romániai eseménykereső: koncertek, színház, fesztiválok és családi programok városok, kategóriák és dátum szerint, háromnyelvű (RO/HU/EN) felülettel és szervezői eseménybeküldéssel.",
+      },
+      agrohof: {
+        title: "AGROHOF",
+        category: "WEBSHOP",
+        description:
+          "Mezőgazdasági gépek webshopjának fejlesztése és karbantartása: új funkciók, hibajavítások, Livewire komponensek.",
       },
       aiResearch: {
         title: "AI ÉS PSZICHOLÓGIAI KUTATÁS",

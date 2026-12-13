@@ -68,7 +68,15 @@ export const en = {
     title: "FEATURED ",
     titleAccent: "PROJECTS",
     subtitle:
-      "Explore a selection of my recent work: web development, UI/UX, and modern tooling.",
+      "Personal projects and company work I contributed to as a developer.",
+    types: {
+      own: "PERSONAL",
+      company: "COMPANY",
+    },
+    roles: {
+      own: "Design & development",
+      company: "Developer in the team",
+    },
     live: "Live site",
     code: "Source code",
     screenshotAlt: "Screenshot of {{title}}",
@@ -106,13 +114,25 @@ export const en = {
         title: "MESKA",
         category: "FULL STACK",
         description:
-          "Full stack app with PHP and SQL backend, React frontend, and custom UI.",
+          "Worked on the platform as a developer: feature development and maintenance in a PHP / React stack.",
       },
       transylvania: {
         title: "TRANSYLVANIAN WONDERS",
         category: "FULL STACK",
         description:
           "Tour booking for Transylvania: reservations, guides, and booking management.",
+      },
+      programEvenimente: {
+        title: "PROGRAME EVENIMENTE",
+        category: "WEB APP",
+        description:
+          "Event discovery platform for Romania: concerts, theatre, festivals and family events by city, category and date, with a trilingual (RO/HU/EN) interface and event submission for organizers.",
+      },
+      agrohof: {
+        title: "AGROHOF",
+        category: "WEBSHOP",
+        description:
+          "Development and maintenance of an agricultural machinery webshop: new features, bug fixes, Livewire components.",
       },
       aiResearch: {
         title: "AI & PSYCHOLOGY RESEARCH",
