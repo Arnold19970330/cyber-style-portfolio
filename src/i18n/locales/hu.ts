@@ -238,7 +238,7 @@ export const hu: Messages = {
     projects: "Projektek",
     skills: "Készségek",
     contact: "Kapcsolat",
-    rights: "© {{year}} GALAXY_INFORMATICS.",
+    rights: "© {{year}} Galaczi Arnold · Galaxy Informatics SRL",
     made: "Készült",
     stack: "React és TypeScript-tel",
   },

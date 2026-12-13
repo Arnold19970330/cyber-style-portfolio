@@ -236,7 +236,7 @@ export const en = {
     projects: "Projects",
     skills: "Skills",
     contact: "Contact",
-    rights: "© {{year}} GALAXY_INFORMATICS.",
+    rights: "© {{year}} Galaczi Arnold · Galaxy Informatics SRL",
     made: "Made with",
     stack: "using React & TypeScript",
   },

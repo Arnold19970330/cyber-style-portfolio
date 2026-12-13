@@ -25,9 +25,9 @@ const Footer = () => {
                 className="text-2xl font-bold mb-4 neon-text-logo font-orbitron"
               >
                 <span className="text-primary">&lt;</span>
-                  GALAXY
+                GALACZI
                 <span className="text-accent">_</span>
-                INFORMATICS
+                ARNOLD
                 <span className="text-primary">/&gt;</span>
               </h3>
               <p className="text-sm text-muted-foreground">
