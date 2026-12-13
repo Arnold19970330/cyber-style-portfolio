@@ -1,7 +1,8 @@
 import { useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
-import heroBg from "@/assets/hero-bg.jpg";
+import heroBg from "@/assets/hero-bg.webp";
+import heroBgMobile from "@/assets/hero-bg-mobile.webp";
 import { useI18n } from "@/i18n/context";
 
 const Hero = () => {
@@ -13,13 +14,13 @@ const Hero = () => {
 
   return (
     <section 
-      className="relative min-h-screen flex items-center justify-center overflow-hidden cyber-grid scanlines"
-      style={{
-        backgroundImage: `url(${heroBg})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-        backgroundBlendMode: 'overlay'
-      }}
+      className="hero-bg relative min-h-screen flex items-center justify-center overflow-hidden cyber-grid scanlines"
+      style={
+        {
+          "--hero-bg": `url(${heroBg})`,
+          "--hero-bg-mobile": `url(${heroBgMobile})`,
+        } as React.CSSProperties
+      }
       aria-label="Hero section"
     >
       {/* Dark overlay */}
@@ -32,7 +33,7 @@ const Hero = () => {
       <div className="absolute bottom-0 right-0 w-12 h-12 sm:w-20 sm:h-20 md:w-32 md:h-32 border-b-2 border-r-2 border-primary animate-pulse-glow" />
 
       <div className="container mx-auto px-4 relative z-10">
-        <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8 animate-fade-in">
+        <div className="max-w-4xl mx-auto text-center space-y-6 sm:space-y-8">
           {/* Glitch effect name */}
           <div className="relative inline-block">
             <h1
@@ -68,7 +69,6 @@ const Hero = () => {
               size="lg"
               className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-8 py-6 text-lg cyber-border animate-pulse-glow font-orbitron"
               onClick={() => scrollToSection('projects')}
-              aria-label={t("hero.ariaProjects")}
             >
               {t("hero.ctaProjects")}
             </Button>
@@ -77,7 +77,6 @@ const Hero = () => {
               variant="outline"
               className="w-full sm:w-auto border-accent text-accent hover:bg-accent hover:text-accent-foreground font-semibold px-8 py-6 text-lg font-orbitron"
               onClick={() => scrollToSection('contact')}
-              aria-label={t("hero.ariaContact")}
             >
               {t("hero.ctaContact")}
             </Button>
@@ -106,7 +105,6 @@ const Hero = () => {
         type="button"
         className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 sm:gap-2 animate-bounce cursor-pointer bg-transparent border-none p-0 z-10"
         onClick={() => scrollToSection('about')}
-        aria-label={t("hero.ariaAbout")}
       >
         <span className="text-muted-foreground text-xs sm:text-sm uppercase tracking-wider font-orbitron">
           {t("hero.scroll")}

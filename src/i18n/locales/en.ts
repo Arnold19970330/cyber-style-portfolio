@@ -38,9 +38,6 @@ export const en = {
     ctaResume: "RESUME",
     ariaResume: "Open resume (PDF)",
     scroll: "Scroll",
-    ariaProjects: "Scroll to projects section",
-    ariaContact: "Scroll to contact section",
-    ariaAbout: "Scroll to about section",
   },
   about: {
     kicker: "// About Me",

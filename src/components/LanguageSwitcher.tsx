@@ -30,7 +30,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               : "text-muted-foreground hover:text-foreground hover:bg-secondary/80",
           )}
           aria-pressed={locale === code}
-          aria-label={code === "hu" ? t("lang.hu") : t("lang.en")}
+          aria-label={`${label} – ${code === "hu" ? t("lang.hu") : t("lang.en")}`}
         >
           {label}
         </button>

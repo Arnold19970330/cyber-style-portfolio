@@ -85,7 +85,7 @@ const About = () => {
                 <span className="px-4 py-2 bg-secondary border border-neon-orange/30 text-neon-orange text-sm font-medium font-orbitron">
                   REACT
                 </span>
-                <span className="px-4 py-2 bg-secondary border border-destructive/30 text-destructive text-sm font-medium font-orbitron">
+                <span className="px-4 py-2 bg-secondary border border-red-400/30 text-red-400 text-sm font-medium font-orbitron">
                   NEXT.JS
                 </span>
                 <span className="px-4 py-2 bg-secondary border border-green-400/30 text-green-400 text-sm font-medium font-orbitron">

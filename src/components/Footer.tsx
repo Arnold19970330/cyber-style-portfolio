@@ -65,17 +65,18 @@ const Footer = () => {
               </h4>
               <div className="flex gap-4">
                 {[
-                  { icon: Github, href: "https://github.com/Arnold19970330?tab=repositories" },
-                  { icon: Linkedin, href: "https://www.linkedin.com/in/arnold-galaczi-63793a225/" },
+                  { icon: Github, label: "GitHub", href: "https://github.com/Arnold19970330?tab=repositories" },
+                  { icon: Linkedin, label: "LinkedIn", href: "https://www.linkedin.com/in/arnold-galaczi-63793a225/" },
                 ].map((social, index) => (
                   <a
                     key={index}
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
+                    aria-label={social.label}
                     className="w-10 h-10 flex items-center justify-center border border-primary/20 hover:border-primary text-muted-foreground hover:text-primary transition-all duration-300"
                   >
-                    <social.icon className="w-5 h-5" />
+                    <social.icon className="w-5 h-5" aria-hidden="true" />
                   </a>
                 ))}
               </div>

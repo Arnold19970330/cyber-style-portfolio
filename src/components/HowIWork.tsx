@@ -51,7 +51,7 @@ const HowIWork = () => {
                   <div className={`p-3 bg-${step.color}/10 border border-${step.color}/30`}>
                     <step.icon className={`w-6 h-6 text-${step.color}`} aria-hidden="true" />
                   </div>
-                  <span className="text-3xl font-bold text-primary/30 font-orbitron" aria-hidden="true">
+                  <span className="text-3xl font-bold text-primary/60 font-orbitron" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>

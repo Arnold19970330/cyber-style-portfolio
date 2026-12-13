@@ -8,6 +8,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { Github, Linkedin, Mail, Globe, Loader2 } from "lucide-react";
 import { toast } from "sonner";
+import { Toaster as Sonner } from "@/components/ui/sonner";
 import { CONTACT_EMAIL, getApiUrl } from "@/lib/config";
 import { useI18n } from "@/i18n/context";
 
@@ -205,6 +206,7 @@ const Contact = () => {
 
   return (
     <section id="contact" className="py-12 md:py-14 relative overflow-hidden bg-background/50" aria-labelledby="contact-heading">
+      <Sonner />
       <div className="absolute inset-0 cyber-grid opacity-20" aria-hidden="true" />
       
       <div className="container mx-auto px-4 relative z-10">

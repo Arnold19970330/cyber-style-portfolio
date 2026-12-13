@@ -40,9 +40,6 @@ export const hu: Messages = {
     ctaResume: "ÖNÉLETRAJZ",
     ariaResume: "Önéletrajz megnyitása (PDF)",
     scroll: "Görgess",
-    ariaProjects: "Görgess a projektekhez",
-    ariaContact: "Görgess a kapcsolathoz",
-    ariaAbout: "Görgess a Rólam szakaszhoz",
   },
   about: {
     kicker: "// Rólam",

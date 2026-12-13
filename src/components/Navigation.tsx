@@ -55,13 +55,13 @@ const Navigation = () => {
                 scrollToSection("#");
               }}
               className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold neon-text-logo cursor-pointer font-orbitron whitespace-nowrap flex-shrink min-w-0"
-              aria-label={t("navAria.logo")}
             >
               <span className="text-primary">&lt;</span>
               GALAXY
               <span className="text-accent">_</span>
               INFORMATICS
               <span className="text-primary">/&gt;</span>
+              <span className="sr-only"> – {t("navAria.logo")}</span>
             </a>
 
             {/* Desktop Navigation */}
