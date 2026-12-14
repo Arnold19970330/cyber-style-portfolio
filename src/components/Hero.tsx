@@ -1,12 +1,14 @@
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ChevronDown } from "lucide-react";
 import heroBg from "@/assets/hero-bg.webp";
 import heroBgMobile from "@/assets/hero-bg-mobile.webp";
-import { ScrollButton, ScrollTrigger } from "@/components/ScrollButton";
+import { ScrollTrigger } from "@/components/ScrollButton";
 import type { Locale } from "@/i18n/config";
 import { getT } from "@/i18n/messages";
 
-// Server component: csak a görgető gombok (ScrollButton / ScrollTrigger) futnak a böngészőben.
+// Server component: csak a görgetésjelző (ScrollTrigger) fut a böngészőben.
+// A „PROJEKTEK” és „ÍRJ NEKEM” gomb a /projects és /contact oldalra visz.
 const Hero = ({ locale }: { locale: Locale }) => {
   const t = getT(locale);
 
@@ -63,21 +65,21 @@ const Hero = ({ locale }: { locale: Locale }) => {
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center pt-6 pb-16 sm:pt-8 sm:pb-20">
-            <ScrollButton
+            <Button
+              asChild
               size="lg"
               className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-8 py-6 text-lg cyber-border animate-pulse-glow font-orbitron"
-              targetId="projects"
             >
-              {t("hero.ctaProjects")}
-            </ScrollButton>
-            <ScrollButton
+              <Link href={`/${locale}/projects`}>{t("hero.ctaProjects")}</Link>
+            </Button>
+            <Button
+              asChild
               size="lg"
               variant="outline"
               className="w-full sm:w-auto border-accent text-accent hover:bg-accent hover:text-accent-foreground font-semibold px-8 py-6 text-lg font-orbitron"
-              targetId="contact"
             >
-              {t("hero.ctaContact")}
-            </ScrollButton>
+              <Link href={`/${locale}/contact`}>{t("hero.ctaContact")}</Link>
+            </Button>
             <Button
               asChild
               size="lg"
@@ -102,7 +104,7 @@ const Hero = ({ locale }: { locale: Locale }) => {
       <ScrollTrigger
         type="button"
         className="absolute bottom-6 sm:bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 sm:gap-2 animate-bounce cursor-pointer bg-transparent border-none p-0 z-10"
-        targetId="about"
+        targetId="about-intro"
       >
         <span className="text-muted-foreground text-xs sm:text-sm uppercase tracking-wider font-orbitron">
           {t("hero.scroll")}

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Github, Linkedin, Heart } from "lucide-react";
 import type { Locale } from "@/i18n/config";
 import { getT } from "@/i18n/messages";
@@ -7,10 +8,10 @@ const Footer = ({ locale }: { locale: Locale }) => {
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
-    { href: "#about", labelKey: "footer.about" as const },
-    { href: "#projects", labelKey: "footer.projects" as const },
-    { href: "#skills", labelKey: "footer.skills" as const },
-    { href: "#contact", labelKey: "footer.contact" as const },
+    { href: `/${locale}/about`, labelKey: "footer.about" as const },
+    { href: `/${locale}/projects`, labelKey: "footer.projects" as const },
+    { href: `/${locale}/about#skills`, labelKey: "footer.skills" as const },
+    { href: `/${locale}/contact`, labelKey: "footer.contact" as const },
   ];
 
   return (
@@ -46,12 +47,12 @@ const Footer = ({ locale }: { locale: Locale }) => {
               <ul className="space-y-2">
                 {quickLinks.map((item, index) => (
                   <li key={index}>
-                    <a 
+                    <Link
                       href={item.href}
                       className="text-sm text-muted-foreground hover:text-primary transition-colors"
                     >
                       {t(item.labelKey)}
-                    </a>
+                    </Link>
                   </li>
                 ))}
               </ul>

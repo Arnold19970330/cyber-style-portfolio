@@ -5,6 +5,23 @@ export const hu: Messages = {
     title: "Galaczi Arnold – Laravel és React fejlesztő",
     description:
       "Galaczi Arnold full stack fejlesztő: Laravel és React alapú webshopok, webalkalmazások és céges rendszerek. Magyar, román és angol nyelven.",
+    pages: {
+      about: {
+        title: "Rólam – Galaczi Arnold, Laravel és React fejlesztő",
+        description:
+          "Full stack fejlesztő vagyok: Laravel és React / Next.js alapú webshopokat, webalkalmazásokat és céges rendszereket építek. Tapasztalat, technológiák és készségek.",
+      },
+      projects: {
+        title: "Projektek – Galaczi Arnold",
+        description:
+          "Webshopok, webalkalmazások és céges rendszerek, amelyeken fejlesztőként dolgoztam: saját projektek és céges munkák Laravel, React és Next.js alapon.",
+      },
+      contact: {
+        title: "Kapcsolat – Galaczi Arnold",
+        description:
+          "Van egy projektötleted? Írj üzenetet, és általában 24 órán belül válaszolok – magyarul, románul vagy angolul.",
+      },
+    },
   },
   nav: {
     home: "Kezdőlap",
@@ -57,6 +74,7 @@ export const hu: Messages = {
     years: "5+ ÉV",
     experience: "Tapasztalat",
     photoAlt: "Galaczi Arnold portréfotója",
+    more: "Bővebben",
     highlights: {
       cleanCode: { title: "Tiszta kód", desc: "Fenntartható, skálázható megoldások" },
       modernDesign: { title: "Modern design", desc: "Letisztult felületek" },
@@ -81,6 +99,7 @@ export const hu: Messages = {
     live: "Élő oldal",
     privatePlatform: "Zárt kutatási platform",
     smallerTitle: "Kisebb projektek",
+    all: "Összes projekt",
     code: "Forráskód",
     screenshotAlt: "Képernyőkép: {{title}}",
     items: {

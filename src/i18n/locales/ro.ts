@@ -5,6 +5,23 @@ export const ro: Messages = {
     title: "Arnold Galaczi – Dezvoltator Laravel și React",
     description:
       "Arnold Galaczi, dezvoltator full stack: magazine online, aplicații web și sisteme pentru firme, construite cu Laravel și React. În română, maghiară și engleză.",
+    pages: {
+      about: {
+        title: "Despre mine – Arnold Galaczi, dezvoltator Laravel și React",
+        description:
+          "Sunt dezvoltator full stack și construiesc magazine online, aplicații web și sisteme pentru firme cu Laravel și React / Next.js. Experiență, tehnologii și competențe.",
+      },
+      projects: {
+        title: "Proiecte – Arnold Galaczi",
+        description:
+          "Magazine online, aplicații web și sisteme pentru firme la care am lucrat ca dezvoltator: proiecte personale și de firmă, cu Laravel, React și Next.js.",
+      },
+      contact: {
+        title: "Contact – Arnold Galaczi",
+        description:
+          "Ai o idee de proiect? Trimite-mi un mesaj – de obicei răspund în 24 de ore, în română, maghiară sau engleză.",
+      },
+    },
   },
   nav: {
     home: "Acasă",
@@ -57,6 +74,7 @@ export const ro: Messages = {
     years: "5+ ANI",
     experience: "Experiență",
     photoAlt: "Portretul lui Arnold Galaczi",
+    more: "Mai multe",
     highlights: {
       cleanCode: { title: "Cod curat", desc: "Soluții ușor de întreținut și scalabile" },
       modernDesign: { title: "Design modern", desc: "Interfețe aerisite și clare" },
@@ -81,6 +99,7 @@ export const ro: Messages = {
     live: "Site live",
     privatePlatform: "Platformă de cercetare privată",
     smallerTitle: "Proiecte mai mici",
+    all: "Toate proiectele",
     code: "Cod sursă",
     screenshotAlt: "Captură de ecran: {{title}}",
     items: {

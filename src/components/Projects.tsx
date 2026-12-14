@@ -1,4 +1,5 @@
-import { Code2, ExternalLink, Github } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, Code2, ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/i18n/config";
 import { getT } from "@/i18n/messages";
@@ -14,6 +15,7 @@ import weatherImg from "@/assets/projects/weather.webp";
 // A Transylvanian Wonders, a Todo app és a Harry Potter quiz ideiglenesen le van véve; a fordítások
 // megmaradtak, így visszatenni csak egy bejegyzés ebbe a listába.
 // A "smaller: true" projektek nem a fő rácsban, hanem a szekció alján, a "Kisebb projektek" blokkban jelennek meg.
+// A "featured: true" projektek (pontosan 3) a főoldal kiemelt projektjei; a /projects oldalon minden projekt látszik.
 type ProjectType = "own" | "company";
 
 // Sorrend: mindig előbb a céges ("company"), utána a saját ("own") projektek.
@@ -21,6 +23,7 @@ type ProjectType = "own" | "company";
 const PROJECT_DEFS = [
   {
     id: "agrohof" as const,
+    featured: true,
     type: "company" as ProjectType,
     color: "primary",
     image: agrohofImg,
@@ -30,6 +33,7 @@ const PROJECT_DEFS = [
   },
   {
     id: "meska" as const,
+    featured: true,
     type: "company" as ProjectType,
     color: "accent",
     image: meskaImg,
@@ -50,6 +54,7 @@ const PROJECT_DEFS = [
   },
   {
     id: "programEvenimente" as const,
+    featured: true,
     type: "own" as ProjectType,
     color: "accent",
     image: programEvenimenteImg,
@@ -158,9 +163,18 @@ const PlaceholderCover = ({ title, color }: { title: string; color: string }) =>
   );
 };
 
+type ProjectsProps = {
+  locale: Locale;
+  /** "featured": a főoldal 3 kiemelt projektje + „Összes projekt” link; "all": a /projects oldal teljes listája. */
+  variant: "featured" | "all";
+  /** A /projects oldalon a szekció címe az oldal h1-e; a megjelenés ugyanaz. */
+  headingLevel?: "h1" | "h2";
+};
+
 // Server component: nincs benne interaktivitás, a böngészőbe csak a kész HTML kerül.
-const Projects = ({ locale }: { locale: Locale }) => {
+const Projects = ({ locale, variant, headingLevel: Heading = "h2" }: ProjectsProps) => {
   const t = getT(locale);
+  const isFeatured = variant === "featured";
 
   const projects = SORTED_PROJECT_DEFS.map((def) => ({
     id: def.id,
@@ -177,10 +191,13 @@ const Projects = ({ locale }: { locale: Locale }) => {
     liveUrl: def.liveUrl,
     privatePlatform: def.privatePlatform ?? false,
     smaller: def.smaller ?? false,
+    featured: def.featured ?? false,
   }));
 
-  const mainProjects = projects.filter((project) => !project.smaller);
-  const smallerProjects = projects.filter((project) => project.smaller);
+  const mainProjects = isFeatured
+    ? projects.filter((project) => project.featured)
+    : projects.filter((project) => !project.smaller);
+  const smallerProjects = isFeatured ? [] : projects.filter((project) => project.smaller);
 
   const renderLinks = (project: (typeof projects)[number]) => (
     <div className="flex flex-wrap items-center gap-3 mt-auto">
@@ -217,7 +234,7 @@ const Projects = ({ locale }: { locale: Locale }) => {
   );
 
   return (
-    <section id="projects" className="py-12 md:py-14 relative overflow-hidden bg-background/50">
+    <section id={isFeatured ? "featured-projects" : "projects"} className="py-12 md:py-14 relative overflow-hidden bg-background/50">
       <div className="absolute inset-0 cyber-grid opacity-20" />
 
       <div className="container mx-auto px-4 relative z-10">
@@ -229,12 +246,12 @@ const Projects = ({ locale }: { locale: Locale }) => {
                 {t("projects.kicker")}
               </span>
             </div>
-            <h2
+            <Heading
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 neon-text font-orbitron"
             >
               {t("projects.title")}
               <span className="text-accent">{t("projects.titleAccent")}</span>
-            </h2>
+            </Heading>
             <p className="text-lg text-gray-300 max-w-2xl mx-auto">
               {t("projects.subtitle")}
             </p>
@@ -328,6 +345,22 @@ const Projects = ({ locale }: { locale: Locale }) => {
               );
             })}
           </div>
+
+          {/* Főoldal: link a teljes listára (a Hero „PROJEKTEK” gombjának stílusával) */}
+          {isFeatured && (
+            <div className="mt-12 flex justify-center animate-fade-in">
+              <Button
+                asChild
+                size="lg"
+                className="w-full sm:w-auto bg-primary text-primary-foreground hover:bg-primary/90 font-semibold px-8 py-6 text-lg cyber-border font-orbitron"
+              >
+                <Link href={`/${locale}/projects`}>
+                  {t("projects.all")}
+                  <ArrowRight className="w-5 h-5" aria-hidden="true" />
+                </Link>
+              </Button>
+            </div>
+          )}
 
           {/* Smaller projects */}
           {smallerProjects.length > 0 && (

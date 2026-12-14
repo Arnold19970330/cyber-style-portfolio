@@ -4,7 +4,8 @@ import type { Locale } from "@/i18n/config";
 import { getT } from "@/i18n/messages";
 
 // Server component: csak a profilkép (betöltési hiba esetén ikonra vált) fut a böngészőben.
-const About = ({ locale }: { locale: Locale }) => {
+// A /about oldalon a szekció címe az oldal h1-e; a megjelenés ugyanaz.
+const About = ({ locale, headingLevel: Heading = "h2" }: { locale: Locale; headingLevel?: "h1" | "h2" }) => {
   const t = getT(locale);
 
   const highlights = [
@@ -43,12 +44,12 @@ const About = ({ locale }: { locale: Locale }) => {
                 {t("about.kicker")}
               </span>
             </div>
-            <h2
+            <Heading
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 neon-text font-orbitron"
             >
               {t("about.title")}
               <span className="text-accent">{t("about.titleAccent")}</span>
-            </h2>
+            </Heading>
           </div>
 
           {/* Content Grid */}

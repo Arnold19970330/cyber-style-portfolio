@@ -6,7 +6,8 @@ import type { Locale } from "@/i18n/config";
 import { getT } from "@/i18n/messages";
 
 // Server component: csak az űrlap (ContactForm) fut a böngészőben.
-const Contact = ({ locale }: { locale: Locale }) => {
+// A /contact oldalon a szekció címe az oldal h1-e; a megjelenés ugyanaz.
+const Contact = ({ locale, headingLevel: Heading = "h2" }: { locale: Locale; headingLevel?: "h1" | "h2" }) => {
   const t = getT(locale);
 
   const socialLinks = [
@@ -29,13 +30,13 @@ const Contact = ({ locale }: { locale: Locale }) => {
                 {t("contact.kicker")}
               </span>
             </div>
-            <h2
+            <Heading
               id="contact-heading"
               className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-6 neon-text font-orbitron"
             >
               {t("contact.title")}
               <span className="text-accent">{t("contact.titleAccent")}</span>
-            </h2>
+            </Heading>
             <p className="text-lg text-gray-300 max-w-2xl mx-auto">
               {t("contact.subtitle")}
             </p>

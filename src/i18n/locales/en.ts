@@ -3,6 +3,24 @@ export const en = {
     title: "Arnold Galaczi – Laravel & React Developer",
     description:
       "Full stack developer building webshops, web apps and business systems with Laravel and React.",
+    // Aloldalak (a főoldal a fenti title/description párost használja).
+    pages: {
+      about: {
+        title: "About – Arnold Galaczi, Laravel & React Developer",
+        description:
+          "I'm a full stack developer building webshops, web apps and business systems with Laravel and React / Next.js. Experience, tech stack and skills.",
+      },
+      projects: {
+        title: "Projects – Arnold Galaczi",
+        description:
+          "Webshops, web apps and business systems I've worked on as a developer: personal projects and company work built with Laravel, React and Next.js.",
+      },
+      contact: {
+        title: "Contact – Arnold Galaczi",
+        description:
+          "Have a project in mind? Send me a message and I usually reply within 24 hours – in English, Hungarian or Romanian.",
+      },
+    },
   },
   nav: {
     home: "Home",
@@ -55,6 +73,7 @@ export const en = {
     years: "5+ YEARS",
     experience: "Experience",
     photoAlt: "Portrait of Arnold Galaczi",
+    more: "Read more",
     highlights: {
       cleanCode: { title: "Clean Code", desc: "Maintainable, scalable solutions" },
       modernDesign: { title: "Modern Design", desc: "Stunning user interfaces" },
@@ -79,6 +98,7 @@ export const en = {
     live: "Live site",
     privatePlatform: "Private research platform",
     smallerTitle: "Smaller projects",
+    all: "All projects",
     code: "Source code",
     screenshotAlt: "Screenshot of {{title}}",
     items: {

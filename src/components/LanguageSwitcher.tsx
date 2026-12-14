@@ -1,6 +1,7 @@
 "use client";
 
 import type { MouseEvent } from "react";
+import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/context";
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, type Locale } from "@/i18n/config";
@@ -17,32 +18,25 @@ function rememberLocale(locale: Locale) {
 }
 
 /**
- * Az a szekció, ahol a látogató éppen tart: ha az URL-ben van horgony, az; különben az utolsó
- * olyan szekció, amelynek a teteje már a képernyő felső harmada fölé ért. A hero tetején üres.
+ * Az aktuális oldal útvonala a megadott nyelven: csak az első (nyelvi) szegmens cserélődik,
+ * pl. /hu/about → /en/about. Horgonyt nem visz át (az aloldalakon nincs rá szükség).
  */
-function currentSectionHash(): string {
-  if (window.location.hash.length > 1) return window.location.hash;
-  const threshold = window.innerHeight / 3;
-  let current = "";
-  document.querySelectorAll<HTMLElement>("section[id]").forEach((section) => {
-    if (section.getBoundingClientRect().top <= threshold) current = section.id;
-  });
-  return current ? `#${current}` : "";
+function localizedPath(pathname: string, locale: Locale): string {
+  const rest = pathname.split("/").slice(2).join("/");
+  return rest ? `/${locale}/${rest}` : `/${locale}`;
 }
 
 export function LanguageSwitcher({ className }: { className?: string }) {
   const { locale, t } = useI18n();
+  const pathname = usePathname();
 
   const handleClick = (event: MouseEvent<HTMLAnchorElement>, code: Locale) => {
     rememberLocale(code);
     const plainClick = event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey;
     if (code === locale && plainClick) {
       event.preventDefault();
-      return;
     }
-    // A navigációt a böngésző végzi (teljes oldalbetöltés): kattintáskor csak a cél horgonyát
-    // tesszük a linkre, így új lapon nyitva is ugyanarra a szekcióra visz.
-    event.currentTarget.href = `/${code}${currentSectionHash()}`;
+    // Egyébként a navigációt a böngésző végzi (sima link, teljes oldalbetöltés az új nyelvre).
   };
 
   return (
@@ -57,7 +51,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       {options.map(({ code, label }) => (
         <a
           key={code}
-          href={`/${code}`}
+          href={localizedPath(pathname, code)}
           hrefLang={code}
           lang={code}
           onClick={(event) => handleClick(event, code)}
