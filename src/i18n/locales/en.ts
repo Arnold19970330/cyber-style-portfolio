@@ -25,6 +25,7 @@ export const en = {
   nav: {
     home: "Home",
     about: "About",
+    services: "Services",
     projects: "Projects",
     skills: "Skills",
     contact: "Contact",
@@ -207,6 +208,20 @@ export const en = {
       billing: { label: "Invoicing", value: "I invoice as a company (Galaxy Informatics SRL)" },
     },
   },
+  services: {
+    kicker: "// Services",
+    teaserTitle: "HOW I CAN ",
+    teaserTitleAccent: "HELP",
+    teaserSubtitle:
+      "Laravel and React / Next.js development – from new projects to improving existing systems.",
+    details: "Details",
+    all: "All services",
+    offeringsTitle: "What I take on",
+    techTitle: "Technologies",
+    relatedTitle: "Related projects",
+    faqTitle: "Frequently asked questions",
+    breadcrumbAria: "Breadcrumb",
+  },
   contact: {
     kicker: "// Get In Touch",
     title: "LET'S ",
@@ -254,6 +269,7 @@ export const en = {
     quick: "QUICK LINKS",
     connect: "CONNECT",
     about: "About",
+    services: "Services",
     projects: "Projects",
     skills: "Skills",
     contact: "Contact",

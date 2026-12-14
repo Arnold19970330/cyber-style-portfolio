@@ -26,6 +26,7 @@ export const ro: Messages = {
   nav: {
     home: "Acasă",
     about: "Despre mine",
+    services: "Servicii",
     projects: "Proiecte",
     skills: "Competențe",
     contact: "Contact",
@@ -208,6 +209,20 @@ export const ro: Messages = {
       billing: { label: "Facturare", value: "Facturez prin firmă (Galaxy Informatics SRL)" },
     },
   },
+  services: {
+    kicker: "// Servicii",
+    teaserTitle: "CU CE VĂ POT ",
+    teaserTitleAccent: "AJUTA",
+    teaserSubtitle:
+      "Dezvoltare cu Laravel și React / Next.js – de la proiecte noi până la îmbunătățirea sistemelor existente.",
+    details: "Detalii",
+    all: "Toate serviciile",
+    offeringsTitle: "Ce ofer",
+    techTitle: "Tehnologii",
+    relatedTitle: "Proiecte relevante",
+    faqTitle: "Întrebări frecvente",
+    breadcrumbAria: "Fir de navigare",
+  },
   contact: {
     kicker: "// Contact",
     title: "SĂ ",
@@ -255,6 +270,7 @@ export const ro: Messages = {
     quick: "LINKURI RAPIDE",
     connect: "CONTACT",
     about: "Despre mine",
+    services: "Servicii",
     projects: "Proiecte",
     skills: "Competențe",
     contact: "Contact",

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Github, Linkedin, Heart } from "lucide-react";
 import type { Locale } from "@/i18n/config";
+import { servicesPath } from "@/i18n/routes";
 import { getT } from "@/i18n/messages";
 
 const Footer = ({ locale }: { locale: Locale }) => {
@@ -9,6 +10,7 @@ const Footer = ({ locale }: { locale: Locale }) => {
 
   const quickLinks = [
     { href: `/${locale}/about`, labelKey: "footer.about" as const },
+    { href: servicesPath(locale), labelKey: "footer.services" as const },
     { href: `/${locale}/projects`, labelKey: "footer.projects" as const },
     { href: `/${locale}/about#skills`, labelKey: "footer.skills" as const },
     { href: `/${locale}/contact`, labelKey: "footer.contact" as const },

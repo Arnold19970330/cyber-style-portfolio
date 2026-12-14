@@ -8,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/context";
+import { servicesPath } from "@/i18n/routes";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 const Navigation = () => {
@@ -28,9 +29,14 @@ const Navigation = () => {
   const navItems = [
     { labelKey: "nav.home", href: homeHref },
     { labelKey: "nav.about", href: `/${locale}/about` },
+    // A Szolgáltatások az áttekintőn és minden szolgáltatásoldalon (alútvonalon) is aktív.
+    { labelKey: "nav.services", href: servicesPath(locale), matchSubpaths: true },
     { labelKey: "nav.projects", href: `/${locale}/projects` },
     { labelKey: "nav.contact", href: `/${locale}/contact` },
   ] as const;
+
+  const isActiveItem = (item: (typeof navItems)[number]) =>
+    pathname === item.href || ("matchSubpaths" in item && pathname.startsWith(`${item.href}/`));
 
   // Menüpont kattintás: a mobilmenü bezárul. Ha a link az éppen nyitott oldalra mutat,
   // nincs navigáció, csak finoman az oldal tetejére görget (mint korábban a "Kezdőlap").
@@ -72,7 +78,7 @@ const Navigation = () => {
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-6 lg:gap-8 flex-shrink-0">
               {navItems.map((item) => {
-                const isActive = pathname === item.href;
+                const isActive = isActiveItem(item);
                 return (
                   <Link
                     key={item.href}
@@ -129,7 +135,7 @@ const Navigation = () => {
       >
         <div className="flex flex-col items-center justify-center h-full gap-8 px-4">
           {navItems.map((item) => {
-            const isActive = pathname === item.href;
+            const isActive = isActiveItem(item);
             return (
               <Link
                 key={item.href}

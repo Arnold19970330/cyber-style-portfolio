@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { cn } from "@/lib/utils";
 import { useI18n } from "@/i18n/context";
 import { LOCALE_COOKIE, LOCALE_COOKIE_MAX_AGE, type Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/routes";
 
 const options: { code: Locale; label: string }[] = [
   { code: "hu", label: "HU" },
@@ -15,15 +16,6 @@ const options: { code: Locale; label: string }[] = [
 /** A választott nyelv megjegyzése: a gyökér (/) átirányítása ezt a cookie-t követi. */
 function rememberLocale(locale: Locale) {
   document.cookie = `${LOCALE_COOKIE}=${locale}; path=/; max-age=${LOCALE_COOKIE_MAX_AGE}; samesite=lax`;
-}
-
-/**
- * Az aktuális oldal útvonala a megadott nyelven: csak az első (nyelvi) szegmens cserélődik,
- * pl. /hu/about → /en/about. Horgonyt nem visz át (az aloldalakon nincs rá szükség).
- */
-function localizedPath(pathname: string, locale: Locale): string {
-  const rest = pathname.split("/").slice(2).join("/");
-  return rest ? `/${locale}/${rest}` : `/${locale}`;
 }
 
 export function LanguageSwitcher({ className }: { className?: string }) {
@@ -51,7 +43,9 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       {options.map(({ code, label }) => (
         <a
           key={code}
-          href={localizedPath(pathname, code)}
+          // Az aktuális oldal a célnyelven, a lokalizált slugokkal együtt
+          // (pl. /hu/szolgaltatasok/webshop-keszites → /ro/servicii/creare-magazin-online); horgony nélkül.
+          href={localizePath(pathname, code)}
           hrefLang={code}
           lang={code}
           onClick={(event) => handleClick(event, code)}

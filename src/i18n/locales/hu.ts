@@ -26,6 +26,7 @@ export const hu: Messages = {
   nav: {
     home: "Kezdőlap",
     about: "Rólam",
+    services: "Szolgáltatások",
     projects: "Projektek",
     skills: "Készségek",
     contact: "Kapcsolat",
@@ -208,6 +209,20 @@ export const hu: Messages = {
       billing: { label: "Számlázás", value: "Cégként számlázok (Galaxy Informatics SRL)" },
     },
   },
+  services: {
+    kicker: "// Szolgáltatások",
+    teaserTitle: "MIBEN ",
+    teaserTitleAccent: "SEGÍTEK",
+    teaserSubtitle:
+      "Laravel és React / Next.js alapú fejlesztés – új projekttől a meglévő rendszer továbbfejlesztéséig.",
+    details: "Részletek",
+    all: "Összes szolgáltatás",
+    offeringsTitle: "Mit vállalok",
+    techTitle: "Technológiák",
+    relatedTitle: "Kapcsolódó projektek",
+    faqTitle: "Gyakori kérdések",
+    breadcrumbAria: "Navigációs útvonal",
+  },
   contact: {
     kicker: "// Kapcsolat",
     title: "LÉPJ ",
@@ -255,6 +270,7 @@ export const hu: Messages = {
     quick: "GYORS LINKEK",
     connect: "KAPCSOLAT",
     about: "Rólam",
+    services: "Szolgáltatások",
     projects: "Projektek",
     skills: "Készségek",
     contact: "Kapcsolat",

@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Hero from "@/components/Hero";
 import AboutIntro from "@/components/AboutIntro";
+import ServicesTeaser from "@/components/ServicesTeaser";
 import Projects from "@/components/Projects";
 import HowIWork from "@/components/HowIWork";
 import ContactCta from "@/components/ContactCta";
@@ -31,6 +32,7 @@ export default async function HomePage({ params }: PageParams) {
       <LegacyHashRedirect />
       <Hero locale={locale} />
       <AboutIntro locale={locale} />
+      <ServicesTeaser locale={locale} />
       <Projects locale={locale} variant="featured" />
       <HowIWork locale={locale} />
       <ContactCta locale={locale} />
