@@ -18,6 +18,9 @@ import { useI18n } from "@/i18n/context";
 // a román oldalról küldött üzenetre angol visszaigazolás megy.
 const backendLocale = (locale: Locale): "hu" | "en" => (locale === "hu" ? "hu" : "en");
 
+/** Már lefordított, a felhasználónak szánt hibaüzenet; minden más hiba helyett a toastErrDesc jelenik meg. */
+class LocalizedError extends Error {}
+
 type ContactFormValues = {
   name: string;
   email: string;
@@ -62,6 +65,8 @@ export function ContactForm() {
     },
   });
 
+  // A felhasználó mindig a saját nyelvén kap hibaüzenetet: a technikai részletek (hálózati hiba,
+  // pl. „Failed to fetch”, vagy a backend csak magyar nyelvű hibaszövege) csak a konzolba kerülnek.
   const onSubmit = async (data: ContactFormValues) => {
     try {
       const apiUrl = getApiUrl("/contact");
@@ -79,18 +84,18 @@ export function ContactForm() {
       if (!contentType || !contentType.includes('application/json')) {
         const text = await response.text();
         console.error('Non-JSON response:', text);
-        
-        if (process.env.NODE_ENV === "development") {
-          throw new Error(t("contact.errDev"));
-        }
-        
-        throw new Error(t("contact.errInvalid"));
+
+        // Az errDev csak fejlesztés közben jelenik meg; a prod buildből ez az ág kiesik.
+        throw new LocalizedError(
+          process.env.NODE_ENV === "development" ? t("contact.errDev") : t("contact.errInvalid"),
+        );
       }
 
       const responseData = await response.json();
 
       if (!response.ok) {
-        throw new Error(responseData.error || t("contact.errSend"));
+        console.error('Backend error response:', response.status, responseData);
+        throw new LocalizedError(t("contact.toastErrDesc"));
       }
 
       toast.success(t("contact.toastOk"), {
@@ -100,8 +105,7 @@ export function ContactForm() {
     } catch (error) {
       console.error('Error sending message:', error);
       toast.error(t("contact.toastErr"), {
-        description:
-          error instanceof Error ? error.message : t("contact.toastErrDesc"),
+        description: error instanceof LocalizedError ? error.message : t("contact.toastErrDesc"),
       });
     }
   };

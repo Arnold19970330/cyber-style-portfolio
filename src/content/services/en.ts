@@ -89,7 +89,7 @@ export const en = {
         },
         {
           q: "Do you design the webshop too?",
-          a: "I work from a Figma design or your existing brand, and build the interface to be responsive and easy to use on mobile. [ELLENŐRIZNI: vállalsz-e UI-/grafikai tervezést, ha az ügyfélnek nincs kész terve?]",
+          a: "I work from an existing design or brand. If there isn't one, I build a simple, clean interface; for custom graphic design I recommend a designer. Either way, I build the interface to be responsive and easy to use on mobile.",
         },
       ],
     },
@@ -130,7 +130,7 @@ export const en = {
         },
         {
           q: "Who runs the application after launch?",
-          a: "I also handle hosting and operations: deployment, server setup and maintenance. I've worked with Docker, Vercel and Railway. [ELLENŐRIZNI: a szerver/tárhely díját az ügyfél fizeti a saját előfizetésén, vagy te biztosítod?]",
+          a: "I also handle hosting and operations: deployment, server setup and maintenance. I've worked with Docker, Vercel and Railway. The client pays for the server or hosting on their own subscription; I set it up and run it.",
         },
       ],
     },
@@ -167,7 +167,7 @@ export const en = {
         },
         {
           q: "How quickly do you respond when something breaks?",
-          a: "I usually reply to messages within 24 hours. [ELLENŐRIZNI: vállalsz-e sürgős hibákra rögzített reakcióidőt, és ha igen, milyen feltételekkel?]",
+          a: "I usually reply to messages within 24 hours. For urgent issues I offer a faster response time by individual agreement.",
         },
         {
           q: "What happens after the handover?",

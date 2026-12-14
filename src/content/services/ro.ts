@@ -90,7 +90,7 @@ export const ro = {
         },
         {
           q: "Realizați și designul magazinului?",
-          a: "Lucrez pe baza unui design Figma sau a identității vizuale existente și construiesc interfața responsivă, ușor de folosit și pe mobil. [ELLENŐRIZNI: vállalsz-e UI-/grafikai tervezést, ha az ügyfélnek nincs kész terve?]",
+          a: "Lucrez pe baza unui design sau a unei identități vizuale existente. Dacă nu există, realizez o interfață simplă și aerisită; pentru design grafic personalizat vă recomand un designer. În ambele cazuri construiesc interfața responsivă, ușor de folosit și pe mobil.",
         },
       ],
     },
@@ -131,7 +131,7 @@ export const ro = {
         },
         {
           q: "Cine se ocupă de aplicație după lansare?",
-          a: "Mă ocup și de găzduire și operare: instalare, configurarea serverului și mentenanță. Am lucrat cu Docker, Vercel și Railway. [ELLENŐRIZNI: a szerver/tárhely díját az ügyfél fizeti a saját előfizetésén, vagy te biztosítod?]",
+          a: "Mă ocup și de găzduire și operare: instalare, configurarea serverului și mentenanță. Am lucrat cu Docker, Vercel și Railway. Costul serverului sau al găzduirii îl suportă clientul, prin propriul abonament; eu mă ocup de configurare și de operare.",
         },
       ],
     },
@@ -168,7 +168,7 @@ export const ro = {
         },
         {
           q: "Cât de repede reacționați dacă apare o eroare?",
-          a: "De obicei răspund la mesaje în 24 de ore. [ELLENŐRIZNI: vállalsz-e sürgős hibákra rögzített reakcióidőt, és ha igen, milyen feltételekkel?]",
+          a: "De obicei răspund la mesaje în 24 de ore. Pentru erorile urgente ofer un timp de reacție mai rapid, pe baza unui acord individual.",
         },
         {
           q: "Ce se întâmplă după preluare?",

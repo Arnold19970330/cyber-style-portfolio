@@ -89,7 +89,7 @@ export const hu = {
         },
         {
           q: "A webshop dizájnját is elkészíted?",
-          a: "Figma-tervből vagy meglévő arculatból dolgozom, és a felületet reszponzívra, mobilon is jól használhatóra készítem. [ELLENŐRIZNI: vállalsz-e UI-/grafikai tervezést, ha az ügyfélnek nincs kész terve?]",
+          a: "Kész terv vagy arculat alapján dolgozom. Ha nincs ilyen, egyszerű, letisztult felületet készítek; egyedi grafikai tervezéshez designert ajánlok. A felületet mindkét esetben reszponzívra, mobilon is jól használhatóra készítem.",
         },
       ],
     },
@@ -130,7 +130,7 @@ export const hu = {
         },
         {
           q: "Ki üzemelteti az alkalmazást az élesítés után?",
-          a: "Az üzemeltetést is vállalom: telepítés, szerverbeállítás és karbantartás. Dolgoztam Dockerrel, Vercellel és Railway-jel. [ELLENŐRIZNI: a szerver/tárhely díját az ügyfél fizeti a saját előfizetésén, vagy te biztosítod?]",
+          a: "Az üzemeltetést is vállalom: telepítés, szerverbeállítás és karbantartás. Dolgoztam Dockerrel, Vercellel és Railway-jel. A szerver vagy a tárhely díját az ügyfél fizeti a saját előfizetésén; én beállítom és üzemeltetem.",
         },
       ],
     },
@@ -167,7 +167,7 @@ export const hu = {
         },
         {
           q: "Milyen gyorsan reagálsz, ha hiba van?",
-          a: "Üzenetekre általában 24 órán belül válaszolok. [ELLENŐRIZNI: vállalsz-e sürgős hibákra rögzített reakcióidőt, és ha igen, milyen feltételekkel?]",
+          a: "Üzenetekre általában 24 órán belül válaszolok. Sürgős hibákra egyedi megállapodás alapján vállalok gyorsabb reakcióidőt.",
         },
         {
           q: "Mi történik az átvétel után?",
