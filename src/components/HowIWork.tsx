@@ -1,11 +1,12 @@
 import { MessagesSquare, FileText, Code2, Rocket, Languages, Briefcase, Receipt } from "lucide-react";
-import { useI18n } from "@/i18n/context";
+import type { Locale } from "@/i18n/config";
+import { getT } from "@/i18n/messages";
 
 // AI eszközök listája: új eszközhöz elég ide felvenni egy nevet.
 const AI_TOOLS = ["Claude Code", "Claude", "ChatGPT", "Cursor", "GitHub Copilot"];
 
-const HowIWork = () => {
-  const { t } = useI18n();
+const HowIWork = ({ locale }: { locale: Locale }) => {
+  const t = getT(locale);
 
   const steps = [
     { icon: MessagesSquare, key: "consult", color: "primary" },

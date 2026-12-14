@@ -1,6 +1,6 @@
 # Cyber Style Portfolio
 
-Modern, cyberpunk-styled portfolio web application built with React and TypeScript.
+Modern, cyberpunk-styled portfolio web application built with Next.js (App Router), React and TypeScript.
 
 ## Project Overview
 
@@ -10,7 +10,7 @@ This is a personal portfolio website featuring a cyberpunk aesthetic with smooth
 
 ### Prerequisites
 
-- Node.js (v18 or higher)
+- Node.js (v20.9 or higher – see `.nvmrc`)
 - npm or yarn
 
 ### Installation
@@ -31,7 +31,7 @@ npm install
 npm run dev
 ```
 
-The application will be available at `http://localhost:5173` (or the port specified by Vite).
+The application will be available at `http://localhost:8080`.
 
 ### Build for Production
 
@@ -39,90 +39,49 @@ The application will be available at `http://localhost:5173` (or the port specif
 npm run build
 ```
 
-The production build will be created in the `dist` directory.
+The production build will be created in the `.next` directory. The page is statically generated (SSG).
 
-### Preview Production Build
+### Run Production Build
 
 ```sh
-npm run preview
+npm run start
 ```
 
 ## Technologies Used
 
 This project is built with:
 
-- **Vite** - Fast build tool and dev server
+- **Next.js** - React framework (App Router, static generation)
 - **TypeScript** - Type-safe JavaScript
 - **React** - UI library
 - **shadcn-ui** - High-quality component library
 - **Tailwind CSS** - Utility-first CSS framework
-- **React Router** - Client-side routing
 
 ## Project Structure
 
 ```
 cyber-style-portfolio/
 ├── src/
+│   ├── app/            # Next.js App Router (layout, page, not-found, fonts)
 │   ├── components/     # React components
-│   ├── pages/          # Page components
-│   ├── hooks/          # Custom React hooks
+│   ├── i18n/           # HU/EN translations and context
 │   ├── lib/            # Utility functions
 │   └── assets/         # Static assets
-├── server.js           # Express backend server
+├── email-backend/      # Express backend server (contact form e-mails)
 ├── public/             # Public assets
 └── ...
 ```
 
-## Backend Server Setup
+## Backend Server
 
-The project includes an Express.js backend server for handling email submissions.
-
-### Development
-
-1. **Create a `.env` file** in the root directory:
-
-```env
-PORT=3001
-SMTP_HOST=smtp.rackhost.hu
-SMTP_PORT=465
-SMTP_USER=your-email@galacziarnold.com
-SMTP_PASSWORD=your-email-password
-RECIPIENT_EMAIL=your-email@galacziarnold.com
-```
-
-2. **Start the backend server:**
-```sh
-npm run dev:server
-```
-
-3. **Start the frontend (in a separate terminal):**
-```sh
-npm run dev
-```
-
-Or start both at once:
-```sh
-npm run dev:all
-```
-
-### Production
-
-For production deployment, make sure to set the environment variables on your hosting platform.
-
-**Note:** 
-- `SMTP_USER` should be your full email address (e.g., `tinkodev@galacziarnold.com`)
-- `SMTP_PASSWORD` is your email account password
-- `RECIPIENT_EMAIL` is where you want to receive the contact form submissions (can be the same as `SMTP_USER`)
+The contact form posts to the separate Express backend in `email-backend/` (deployed on Render).
+Its URL can be overridden with the `NEXT_PUBLIC_API_URL` environment variable.
 
 ## Available Scripts
 
-- `npm run dev` - Start frontend development server (Vite)
-- `npm run dev:server` - Start backend server (Express)
-- `npm run dev:all` - Start both frontend and backend simultaneously
+- `npm run dev` - Start development server (Next.js)
 - `npm run build` - Build for production
-- `npm run build:dev` - Build in development mode
-- `npm run preview` - Preview production build
-- `npm run start` - Start backend server in production mode
+- `npm run start` - Serve the production build
 - `npm run lint` - Run ESLint
 
 ## License

@@ -3,7 +3,7 @@ export const CONTACT_EMAIL = "tinkodev@gmail.com";
 
 // API Configuration
 export const API_CONFIG = {
-  baseUrl: import.meta.env.VITE_API_URL || "https://cyber-style-portfolio.onrender.com",
+  baseUrl: process.env.NEXT_PUBLIC_API_URL || "https://cyber-style-portfolio.onrender.com",
   endpoints: {
     contact: "/contact",
   },

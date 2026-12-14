@@ -1,13 +1,11 @@
-import { useState } from "react";
 import { Code2, Layers, Sparkles, Zap } from "lucide-react";
-import { useI18n } from "@/i18n/context";
+import { ProfilePhoto } from "@/components/ProfilePhoto";
+import type { Locale } from "@/i18n/config";
+import { getT } from "@/i18n/messages";
 
-// A profilkép helye (public mappa). Ha nem tölthető be, a kód ikon jelenik meg helyette.
-const PROFILE_PHOTO = "/images/arnold.jpg";
-
-const About = () => {
-  const { t } = useI18n();
-  const [photoFailed, setPhotoFailed] = useState(false);
+// Server component: csak a profilkép (betöltési hiba esetén ikonra vált) fut a böngészőben.
+const About = ({ locale }: { locale: Locale }) => {
+  const t = getT(locale);
 
   const highlights = [
     {
@@ -104,22 +102,7 @@ const About = () => {
             <div className="relative animate-slide-in-right order-1 md:order-2 w-full max-w-xs sm:max-w-sm md:max-w-none mx-auto">
               <div className="aspect-square bg-gradient-to-br from-primary/20 via-cyber-purple/20 to-accent/20 rounded-2xl cyber-border p-3 relative overflow-hidden">
                 <div className="relative h-full w-full rounded-xl overflow-hidden border border-primary/40 bg-background/60">
-                  {photoFailed ? (
-                    <div className="h-full flex items-center justify-center">
-                      <div className="w-32 h-32 border-4 border-primary rounded-full flex items-center justify-center cyber-border animate-pulse-glow">
-                        <Code2 className="w-16 h-16 text-primary" aria-hidden="true" />
-                      </div>
-                    </div>
-                  ) : (
-                    <img
-                      src={PROFILE_PHOTO}
-                      alt={t("about.photoAlt")}
-                      loading="lazy"
-                      decoding="async"
-                      onError={() => setPhotoFailed(true)}
-                      className="h-full w-full object-cover"
-                    />
-                  )}
+                  <ProfilePhoto alt={t("about.photoAlt")} />
                   <div className="absolute bottom-3 left-3 px-3 py-2 bg-background/85 backdrop-blur-sm border border-primary/30">
                     <p className="text-lg font-bold text-primary font-orbitron leading-none">{t("about.years")}</p>
                     <p className="text-muted-foreground uppercase text-xs tracking-wider mt-1">{t("about.experience")}</p>

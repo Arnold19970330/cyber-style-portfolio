@@ -1,7 +1,7 @@
-import { memo, useMemo } from "react";
 import { Code2, ExternalLink, Github } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { useI18n } from "@/i18n/context";
+import type { Locale } from "@/i18n/config";
+import { getT } from "@/i18n/messages";
 import aiResearchImg from "@/assets/projects/ai-research.webp";
 import aiUsageImg from "@/assets/projects/ai-usage.webp";
 import programEvenimenteImg from "@/assets/projects/program-evenimente.webp";
@@ -158,29 +158,26 @@ const PlaceholderCover = ({ title, color }: { title: string; color: string }) =>
   );
 };
 
-const Projects = memo(() => {
-  const { t } = useI18n();
+// Server component: nincs benne interaktivitás, a böngészőbe csak a kész HTML kerül.
+const Projects = ({ locale }: { locale: Locale }) => {
+  const t = getT(locale);
 
-  const projects = useMemo(
-    () =>
-      SORTED_PROJECT_DEFS.map((def) => ({
-        id: def.id,
-        title: t(`projects.items.${def.id}.title`),
-        category: t(`projects.items.${def.id}.category`),
-        description: t(`projects.items.${def.id}.description`),
-        tech: def.tech,
-        type: def.type,
-        typeLabel: t(`projects.types.${def.type}`),
-        role: t(`projects.roles.${def.type}`),
-        color: def.color,
-        image: def.image,
-        githubUrl: def.githubUrl,
-        liveUrl: def.liveUrl,
-        privatePlatform: def.privatePlatform ?? false,
-        smaller: def.smaller ?? false,
-      })),
-    [t],
-  );
+  const projects = SORTED_PROJECT_DEFS.map((def) => ({
+    id: def.id,
+    title: t(`projects.items.${def.id}.title`),
+    category: t(`projects.items.${def.id}.category`),
+    description: t(`projects.items.${def.id}.description`),
+    tech: def.tech,
+    type: def.type,
+    typeLabel: t(`projects.types.${def.type}`),
+    role: t(`projects.roles.${def.type}`),
+    color: def.color,
+    image: def.image?.src,
+    githubUrl: def.githubUrl,
+    liveUrl: def.liveUrl,
+    privatePlatform: def.privatePlatform ?? false,
+    smaller: def.smaller ?? false,
+  }));
 
   const mainProjects = projects.filter((project) => !project.smaller);
   const smallerProjects = projects.filter((project) => project.smaller);
@@ -356,8 +353,6 @@ const Projects = memo(() => {
       </div>
     </section>
   );
-});
-
-Projects.displayName = "Projects";
+};
 
 export default Projects;

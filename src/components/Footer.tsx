@@ -1,8 +1,9 @@
 import { Github, Linkedin, Heart } from "lucide-react";
-import { useI18n } from "@/i18n/context";
+import type { Locale } from "@/i18n/config";
+import { getT } from "@/i18n/messages";
 
-const Footer = () => {
-  const { t } = useI18n();
+const Footer = ({ locale }: { locale: Locale }) => {
+  const t = getT(locale);
   const currentYear = new Date().getFullYear();
 
   const quickLinks = [
@@ -86,6 +87,7 @@ const Footer = () => {
           {/* Bottom Bar */}
           <div className="pt-8 border-t border-primary/20">
             <div className="flex flex-col items-center justify-center gap-2 text-center">
+              {/* Server component: az évszám a build idején kerül a statikus HTML-be. */}
               <p className="text-xs sm:text-sm text-muted-foreground">
                 {t("footer.rights", { year: String(currentYear) })}
               </p>

@@ -1,3 +1,5 @@
+"use client";
+
 import { Component, ErrorInfo, ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { AlertTriangle } from "lucide-react";
@@ -36,7 +38,7 @@ function ErrorFallbackUI({
           <p className="text-muted-foreground">{t("errorBoundary.body")}</p>
         </div>
 
-        {import.meta.env.DEV && error && (
+        {process.env.NODE_ENV === "development" && error && (
           <div className="mt-4 p-4 bg-destructive/10 border border-destructive/30 rounded text-left">
             <p className="text-sm font-mono text-destructive break-all">
               {error.toString()}
@@ -50,6 +52,8 @@ function ErrorFallbackUI({
           </Button>
           <Button
             variant="outline"
+            // Hiba után szándékosan teljes újratöltés (tiszta állapot), nem kliensoldali navigáció.
+            // eslint-disable-next-line @next/next/no-location-assign-relative-destination
             onClick={() => (window.location.href = "/")}
             className="font-orbitron"
           >

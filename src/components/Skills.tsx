@@ -1,8 +1,9 @@
 import { Code2, Palette, Database, Zap, Globe, GitBranch } from "lucide-react";
-import { useI18n } from "@/i18n/context";
+import type { Locale } from "@/i18n/config";
+import { getT } from "@/i18n/messages";
 
-const Skills = () => {
-  const { t } = useI18n();
+const Skills = ({ locale }: { locale: Locale }) => {
+  const t = getT(locale);
 
   const skillCategories = [
     {

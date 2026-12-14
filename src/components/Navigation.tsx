@@ -1,3 +1,5 @@
+"use client";
+
 import { useState, useEffect, useCallback } from "react";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
@@ -54,7 +56,7 @@ const Navigation = () => {
                 e.preventDefault();
                 scrollToSection("#");
               }}
-              className="text-sm sm:text-base md:text-xl lg:text-2xl font-bold neon-text-logo cursor-pointer font-orbitron whitespace-nowrap flex-shrink min-w-0"
+              className="max-[359px]:text-xs text-sm sm:text-base md:text-xl lg:text-2xl font-bold neon-text-logo cursor-pointer font-orbitron whitespace-nowrap flex-shrink min-w-0"
             >
               <span className="text-primary">&lt;</span>
               GALACZI
@@ -87,7 +89,8 @@ const Navigation = () => {
             </div>
 
             {/* Mobile right side */}
-            <div className="flex md:hidden items-center gap-1.5 flex-shrink-0">
+            {/* 360px alatt (3 nyelvi gomb mellett) kicsit szűkebb, hogy a logó ne csússzon rá a nyelvváltóra */}
+            <div className="flex md:hidden items-center gap-1.5 max-[359px]:gap-1 flex-shrink-0">
               <LanguageSwitcher />
               <Button
                 variant="ghost"

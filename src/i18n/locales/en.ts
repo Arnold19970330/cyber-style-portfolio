@@ -21,6 +21,7 @@ export const en = {
   lang: {
     hu: "Magyar",
     en: "English",
+    ro: "Română",
     switch: "Language",
   },
   hero: {

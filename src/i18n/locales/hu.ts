@@ -23,6 +23,7 @@ export const hu: Messages = {
   lang: {
     hu: "Magyar",
     en: "English",
+    ro: "Română",
     switch: "Nyelv",
   },
   hero: {
