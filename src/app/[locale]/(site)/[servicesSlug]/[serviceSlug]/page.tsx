@@ -18,10 +18,15 @@ import {
 
 type PageParams = { params: Promise<{ locale: string; servicesSlug: string; serviceSlug: string }> };
 
+// A szülő [servicesSlug] generateStaticParams-a a page.tsx-ben van (nem layoutban), ezért itt csak a
+// locale érkezik meg: a servicesSlug-ot is ennek kell visszaadnia.
 export function generateStaticParams({ params }: { params: { locale: string } }) {
   const { locale } = params;
   if (!isLocale(locale)) return [];
-  return SERVICE_IDS.map((id) => ({ serviceSlug: SERVICE_SLUGS[id][locale] }));
+  return SERVICE_IDS.map((id) => ({
+    servicesSlug: SERVICES_SEGMENT[locale],
+    serviceSlug: SERVICE_SLUGS[id][locale],
+  }));
 }
 
 export const dynamicParams = false;
